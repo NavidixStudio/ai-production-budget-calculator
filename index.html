@@ -14,153 +14,345 @@ html,body{margin:0;padding:0;background:#08090B;color:#EEF3FA;font:500 14.5px/1.
 a{color:#7DD3FC;text-decoration:none}
 a:hover{text-decoration:underline}
 .top{position:sticky;top:0;z-index:20;background:rgba(8,9,11,.9);backdrop-filter:blur(12px);border-bottom:1px solid #1E2636}
-.top__in{max-width:1160px;margin:0 auto;padding:12px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:#fff;text-decoration:none}
-.brand__mark{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,#E5202A,#991119);display:grid;place-items:center;font:900 15px/1 Inter,sans-serif;color:#fff}
-.top__links{display:flex;flex-wrap:wrap;gap:8px}
-.pl{padding:6px 11px;border-radius:8px;border:1px solid #1E2636;background:#101520;color:#DCE4F2;font:700 12px/1.3 inherit;text-decoration:none}
-.pl:hover{border-color:#7DD3FC;color:#fff;text-decoration:none}
+.top__in{max-width:1240px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:16px;color:#fff;text-decoration:none}
+.brand__mark{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#E5202A,#991119);display:grid;place-items:center;font:900 17px/1 Inter,sans-serif;color:#fff}
+.top__links{display:flex;flex-wrap:wrap;gap:10px}
+.pl{padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:#111724;color:#DCE4F2;font:700 13.5px/1.3 inherit;text-decoration:none}
+.pl:hover{border-color:#38BDF8;color:#fff;text-decoration:none}
 .pl--cta{background:#E5202A;border-color:#E5202A;color:#fff}
 .pl--cta:hover{background:#FF3640;border-color:#FF3640}
-.wrap{max-width:1160px;margin:0 auto;padding:24px 18px 60px}
-.hero{margin-bottom:20px}
-.kicker{display:inline-flex;align-items:center;gap:8px;font:700 11.5px ui-monospace,Menlo,monospace;color:#63E2B7;background:rgba(99,226,183,.09);border:1px solid rgba(99,226,183,.28);padding:4px 11px;border-radius:999px;margin-bottom:10px}
-.hero h1{margin:0 0 8px;font-size:clamp(24px,3.6vw,38px);line-height:1.18;letter-spacing:-.02em}
-.hero p{margin:0;color:#9BA8BE;max-width:820px;font-size:15px}
-.foot{margin-top:22px;padding:16px 18px;border-radius:14px;border:1px solid #1E2636;background:#0B0E15;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:#9BA8BE}
-.bc-shell{background:linear-gradient(180deg,#0E121B 0%,#0A0D14 100%);border:1px solid #1F2738;border-radius:22px;padding:22px;box-shadow:0 28px 80px rgba(0,0,0,.55)}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 20px 70px}
+.hero{margin-bottom:24px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:700 12.5px ui-monospace,Menlo,monospace;color:#6EE7B7;background:rgba(52,211,153,.10);border:1px solid rgba(52,211,153,.32);padding:6px 14px;border-radius:999px;margin-bottom:12px}
+.hero h1{margin:0 0 10px;font-size:clamp(28px,3.8vw,42px);line-height:1.18;letter-spacing:-.02em}
+.hero p{margin:0;color:#B4C2D6;max-width:860px;font-size:16.5px;line-height:1.75}
+.foot{margin-top:26px;padding:18px 22px;border-radius:16px;border:1px solid rgba(255,255,255,.09);background:#0C1018;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:14.5px;color:#9BA8BE}
+/* Wide, breathable studio canvas + crisp Estedad/Inter UI typography */
+.tl-wrap{max-width:1240px}
+.tl-hero-head h1{font-family:Estedad,Inter,system-ui,sans-serif;font-size:clamp(30px,3.8vw,44px);line-height:1.32;letter-spacing:-.015em;margin:0 0 14px}
+.tl-lead{font-family:Estedad,Inter,system-ui,sans-serif;font-size:17.5px;line-height:1.9;color:#D4DCE8;max-width:74ch;margin:0 0 28px}
+.tl-clap{padding:7px 14px 7px 9px;border-radius:10px;margin-bottom:16px}
+.tl-clap__tag,.tl-clap__meta{font-size:13px}
+
+/* Main Obsidian Glass Workspace */
+.bc-shell{
+  font-family:Estedad,Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:radial-gradient(900px 380px at 85% -12%,rgba(229,32,42,.11),transparent 60%),
+             radial-gradient(760px 360px at 12% 108%,rgba(52,211,153,.09),transparent 62%),
+             #0B0F17;
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:26px;
+  padding:28px;
+  box-shadow:0 36px 96px rgba(0,0,0,.62);
+}
 .bc-shell [hidden]{display:none!important}
-.bc-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
-.bc-switch{display:inline-grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:#07090E;border:1px solid #1D2434;padding:5px;border-radius:13px;flex:1 1 380px}
-.bc-switch button{appearance:none;border:1px solid transparent;background:transparent;color:#A9B5C9;font:700 13.8px/1.45 inherit;padding:11px 16px;border-radius:9px;cursor:pointer;transition:all .16s ease}
-.bc-switch button:hover{color:#fff}
-.bc-switch button.is-active{background:#E5202A;color:#fff;border-color:#FF4F58;box-shadow:0 8px 24px rgba(229,32,42,.34)}
-.bc-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.bc-or{font:700 11.5px ui-monospace,Menlo,monospace;color:#9BA8BE;background:#0B0F17;border:1px solid #222B3D;padding:7px 12px;border-radius:999px;white-space:nowrap}
-.bc-or.is-live{color:#63E2B7;border-color:rgba(99,226,183,.38);background:rgba(99,226,183,.09)}
-.bc-fx{display:inline-flex;align-items:center;gap:6px;background:#0B0F17;border:1px solid #222B3D;padding:4px 10px;border-radius:999px;font-size:12px;color:#9BA8BE}
-.bc-fx input{width:76px;background:transparent;border:none;color:#7DD3FC;font:700 12.5px ui-monospace,Menlo,monospace;text-align:center;outline:none}
+.bc-shell button,.bc-shell input,.bc-shell select{font-family:inherit}
 
-/* Natural Language Command Bar */
-.bc-nl-wrap{margin-bottom:18px}
-.bc-nl{width:100%;box-sizing:border-box;background:#06080D;border:1.5px solid #263147;border-radius:14px;padding:14px 18px;color:#F5F8FD;font:600 15px/1.6 inherit;outline:none;transition:border-color .16s ease,box-shadow .16s ease}
-.bc-nl:focus{border-color:#7DD3FC;box-shadow:0 0 0 3px rgba(125,211,252,.12)}
-.bc-nl-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
-.bc-chip{appearance:none;border:1px solid #222B3E;background:#101521;color:#C7D1E0;font:600 12.2px/1.4 inherit;padding:6px 12px;border-radius:999px;cursor:pointer;transition:all .14s ease}
-.bc-chip:hover{border-color:#63E2B7;color:#fff}
-.bc-chip.is-active{background:rgba(99,226,183,.14);border-color:#63E2B7;color:#63E2B7}
+/* Top Control Bar: Spacious Mode Switcher + Live FX & Model Status */
+.bc-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}
+.bc-switch{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;
+  background:#06090F;border:1px solid rgba(255,255,255,.09);
+  padding:6px;border-radius:16px;flex:1 1 460px;
+}
+.bc-switch button{
+  appearance:none;border:1px solid transparent;background:transparent;
+  color:#A8B4C8;font-size:16px;font-weight:800;line-height:1.4;
+  padding:14px 20px;border-radius:12px;cursor:pointer;white-space:nowrap;
+  transition:all .18s ease;
+}
+.bc-switch button:hover{color:#fff;background:rgba(255,255,255,.04)}
+.bc-switch button.is-active{
+  background:linear-gradient(135deg,#E5202A 0%,#C81620 100%);
+  color:#fff;border-color:rgba(255,112,120,.5);
+  box-shadow:0 10px 28px rgba(229,32,42,.38);
+}
 
-/* Stage Grid */
-.bc-stage{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:18px;align-items:start}
-.bc-box{background:#090C13;border:1px solid #1C2333;border-radius:16px;padding:18px}
-.bc-mods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:16px}
-.bc-mod{appearance:none;border:1px solid #232C3F;background:#0F1420;color:#C2CCE0;font:700 12.5px/1.4 inherit;padding:10px 6px;border-radius:10px;cursor:pointer;text-align:center;transition:all .14s ease}
-.bc-mod:hover{border-color:#4A5A7A;color:#fff}
-.bc-mod.is-active{background:rgba(229,32,42,.16);border-color:#E5202A;color:#fff}
-.bc-field{margin-bottom:15px}
-.bc-lbl{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.8px;font-weight:700;color:#DCE4F2;margin-bottom:7px}
-.bc-lbl span:last-child{font:700 10.5px ui-monospace,Menlo,monospace;color:#738099;letter-spacing:.05em}
-.bc-lbl strong{color:#7DD3FC;font-size:13px}
-.bc-select{width:100%;box-sizing:border-box;background:#05070B;border:1px solid #242E42;color:#F0F5FC;border-radius:10px;padding:10px 12px;font:600 13.2px/1.5 inherit;outline:none}
-.bc-select:focus{border-color:#7DD3FC}
-.bc-field input[type="range"]{width:100%;accent-color:#E5202A;margin:4px 0 8px}
-.bc-mini-chips{display:flex;flex-wrap:wrap;gap:6px}
-.bc-mchip{appearance:none;border:1px solid #222B3D;background:#0F1420;color:#B8C4D8;font:600 11.8px/1.35 inherit;padding:5px 10px;border-radius:8px;cursor:pointer}
-.bc-mchip:hover{border-color:#7DD3FC;color:#fff}
-.bc-mchip.is-active{background:#7DD3FC;color:#06090F;border-color:#7DD3FC;font-weight:800}
-.bc-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.bc-seg-btn{appearance:none;border:1px solid #232C3F;background:#0E131F;color:#C0CADB;font:600 11.8px/1.4 inherit;padding:8px 6px;border-radius:9px;cursor:pointer;text-align:center}
-.bc-seg-btn.is-active{background:rgba(125,211,252,.15);border-color:#7DD3FC;color:#fff;font-weight:700}
-.bc-toggle{display:flex;align-items:center;gap:9px;font-size:12.8px;color:#C8D2E3;cursor:pointer;padding-top:4px}
-.bc-toggle input{accent-color:#E5202A;width:16px;height:16px}
+.bc-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.bc-fx{
+  display:inline-flex;align-items:center;gap:8px;
+  background:#111724;border:1px solid rgba(56,189,248,.28);
+  padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;color:#C6D3E6;
+}
+.bc-fx__dot{width:8px;height:8px;border-radius:50%;background:#38BDF8;box-shadow:0 0 10px #38BDF8;flex-shrink:0}
+.bc-fx.is-live .bc-fx__dot{background:#34D399;box-shadow:0 0 10px #34D399}
+.bc-fx input{
+  width:88px;background:rgba(56,189,248,.10);border:1px solid rgba(56,189,248,.24);
+  border-radius:8px;padding:3px 8px;color:#7DD3FC;
+  font-size:15px;font-weight:800;text-align:center;outline:none;direction:ltr;
+}
+.bc-fx input:focus{border-color:#7DD3FC;background:rgba(56,189,248,.18);color:#fff}
+.bc-or{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:13.5px;font-weight:700;color:#B4C2D6;
+  background:#111724;border:1px solid rgba(255,255,255,.10);
+  padding:9px 15px;border-radius:999px;white-space:nowrap;
+}
+.bc-or.is-live{color:#6EE7B7;border-color:rgba(52,211,153,.38);background:rgba(52,211,153,.10)}
 
-/* 4-Resolution Ladder */
-.bc-ladder{display:grid;gap:8px;margin-bottom:14px}
+/* Natural Language Spotlight Input */
+.bc-nl-wrap{margin-bottom:24px}
+.bc-nl{
+  width:100%;box-sizing:border-box;
+  background:#070A11;border:1.5px solid rgba(255,255,255,.13);
+  border-radius:16px;padding:18px 22px;color:#FFFFFF;
+  font-size:17px;font-weight:600;line-height:1.6;outline:none;
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+.bc-nl::placeholder{color:#7B8AA3}
+.bc-nl:focus{border-color:#38BDF8;box-shadow:0 0 0 4px rgba(56,189,248,.14)}
+.bc-nl-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.bc-chip{
+  appearance:none;border:1px solid rgba(255,255,255,.10);
+  background:#121826;color:#D6E0EE;font-size:14.2px;font-weight:700;line-height:1.4;
+  padding:9px 16px;border-radius:12px;cursor:pointer;white-space:nowrap;
+  transition:all .15s ease;
+}
+.bc-chip:hover{border-color:rgba(52,211,153,.6);color:#fff;transform:translateY(-1px)}
+.bc-chip.is-active{background:rgba(52,211,153,.15);border-color:#34D399;color:#6EE7B7;box-shadow:0 6px 20px rgba(52,211,153,.14)}
+
+/* Mode A: Clean 2-Column Stage */
+.bc-stage{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:24px;align-items:start}
+.bc-box{
+  background:#101522;border:1px solid rgba(255,255,255,.08);
+  border-radius:20px;padding:24px;
+}
+.bc-mods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:22px}
+.bc-mod{
+  appearance:none;border:1px solid rgba(255,255,255,.09);
+  background:#161D2E;color:#CBD5E5;font-size:14px;font-weight:800;line-height:1.35;
+  padding:12px 6px;border-radius:12px;cursor:pointer;text-align:center;min-width:0;
+  transition:all .15s ease;
+}
+.bc-mod:hover{border-color:rgba(255,255,255,.24);color:#fff}
+.bc-mod.is-active{
+  background:rgba(229,32,42,.18);border-color:#E5202A;color:#fff;
+  box-shadow:0 8px 22px rgba(229,32,42,.22);
+}
+
+.bc-field{margin-bottom:22px}
+.bc-field:last-child{margin-bottom:0}
+.bc-lbl{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;font-weight:800;color:#EAF0F8;margin-bottom:10px}
+.bc-lbl span:last-child{font-size:12px;font-weight:700;color:#7C8CA6;letter-spacing:.06em;font-family:ui-monospace,Menlo,monospace}
+.bc-lbl strong{color:#38BDF8;font-size:16px;font-weight:800}
+.bc-select{
+  width:100%;box-sizing:border-box;background:#080C14;
+  border:1.5px solid rgba(255,255,255,.12);color:#F6F9FE;
+  border-radius:12px;padding:13px 16px;font-size:15.5px;font-weight:700;line-height:1.5;outline:none;
+}
+.bc-select:focus{border-color:#38BDF8}
+.bc-field input[type="range"]{width:100%;height:8px;accent-color:#E5202A;margin:6px 0 12px;cursor:pointer}
+.bc-mini-chips{display:flex;flex-wrap:wrap;gap:8px}
+.bc-mchip{
+  appearance:none;border:1px solid rgba(255,255,255,.10);
+  background:#151C2C;color:#C8D4E6;font-size:13.8px;font-weight:700;line-height:1.35;
+  padding:8px 14px;border-radius:10px;cursor:pointer;white-space:nowrap;transition:all .14s ease;
+}
+.bc-mchip:hover{border-color:#38BDF8;color:#fff}
+.bc-mchip.is-active{background:#38BDF8;color:#050A14;border-color:#38BDF8;font-weight:800}
+.bc-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bc-seg-btn{
+  appearance:none;border:1px solid rgba(255,255,255,.10);
+  background:#151C2C;color:#CBD6E7;font-size:13.8px;font-weight:700;line-height:1.45;
+  padding:12px 8px;border-radius:11px;cursor:pointer;text-align:center;transition:all .14s ease;
+}
+.bc-seg-btn:hover{border-color:rgba(56,189,248,.5);color:#fff}
+.bc-seg-btn.is-active{background:rgba(56,189,248,.16);border-color:#38BDF8;color:#fff;font-weight:800}
+.bc-toggle{
+  display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;color:#DAE4F2;
+  cursor:pointer;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.07);
+}
+.bc-toggle input{accent-color:#E5202A;width:19px;height:19px;flex-shrink:0}
+
+/* 4-Resolution Visual Ladder */
+.bc-ladder{display:grid;gap:10px;margin-bottom:16px}
 .bc-ladder--4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .bc-ladder--3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.bc-step{appearance:none;background:#06080E;border:1.5px solid #20283A;border-radius:13px;padding:11px 9px;text-align:center;cursor:pointer;transition:all .15s ease;display:flex;flex-direction:column;align-items:center;gap:3px}
-.bc-step:hover{border-color:#4A5A78}
-.bc-step.is-active{border-color:#E5202A;background:linear-gradient(160deg,rgba(229,32,42,.16),#07090F 72%);box-shadow:0 10px 26px rgba(229,32,42,.2)}
-.bc-step__k{font:800 11.5px ui-monospace,Menlo,monospace;color:#8D9BB2;letter-spacing:.05em}
-.bc-step.is-active .bc-step__k{color:#FF9DA2}
-.bc-step__p{font:800 18px/1.2 Inter,system-ui,sans-serif;color:#F5F8FD}
-.bc-step__t{font-size:11px;color:#7DD3FC;font-weight:600}
-.bc-step__sub{font-size:10.8px;color:#8391A8}
+.bc-step{
+  appearance:none;background:#101522;border:1.5px solid rgba(255,255,255,.09);
+  border-radius:16px;padding:16px 10px;text-align:center;cursor:pointer;
+  transition:all .16s ease;display:flex;flex-direction:column;align-items:center;gap:5px;
+}
+.bc-step:hover{border-color:rgba(255,255,255,.26);transform:translateY(-2px)}
+.bc-step.is-active{
+  border-color:#E5202A;
+  background:linear-gradient(165deg,rgba(229,32,42,.20),#101522 72%);
+  box-shadow:0 14px 32px rgba(229,32,42,.24);
+}
+.bc-step__k{font:800 13px ui-monospace,Menlo,monospace;color:#9BAAC2;letter-spacing:.06em}
+.bc-step.is-active .bc-step__k{color:#FFA4A9}
+.bc-step__p{font:900 23px/1.15 Inter,system-ui,sans-serif;color:#FFFFFF}
+.bc-step__t{font-size:13px;color:#7DD3FC;font-weight:700;line-height:1.35}
+.bc-step__sub{font-size:12.5px;color:#95A4BC;font-weight:600}
 
 /* 4K Filmmaker Hack Spotlight */
-.bc-hack{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,rgba(99,226,183,.12),rgba(14,19,30,.95) 70%);border:1px solid rgba(99,226,183,.42);border-radius:14px;padding:13px 15px;margin-bottom:14px}
-.bc-hack__body{flex:1 1 260px}
-.bc-hack__tag{display:inline-block;font:800 11px ui-monospace,Menlo,monospace;color:#63E2B7;letter-spacing:.04em;margin-bottom:4px}
-.bc-hack__body p{margin:0;font-size:13px;line-height:1.75;color:#DDE9F4}
-.bc-hack__body s{color:#8E9BB0}
-.bc-hack__btn{appearance:none;border:1px solid rgba(99,226,183,.55);background:rgba(99,226,183,.14);color:#63E2B7;font:700 12.2px/1.3 inherit;padding:9px 13px;border-radius:9px;cursor:pointer;white-space:nowrap}
-.bc-hack__btn.is-on{background:#63E2B7;color:#05110C;border-color:#63E2B7}
+.bc-hack{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
+  background:linear-gradient(135deg,rgba(52,211,153,.14),rgba(16,22,35,.96) 72%);
+  border:1.5px solid rgba(52,211,153,.45);border-radius:18px;padding:18px 20px;margin-bottom:16px;
+}
+.bc-hack__body{flex:1 1 280px}
+.bc-hack__tag{display:inline-block;font-size:13.5px;font-weight:800;color:#6EE7B7;margin-bottom:6px}
+.bc-hack__body p{margin:0;font-size:15px;line-height:1.85;color:#E7F2FA}
+.bc-hack__body s{color:#8E9DB5}
+.bc-hack__btn{
+  appearance:none;border:1.5px solid rgba(52,211,153,.6);
+  background:rgba(52,211,153,.14);color:#6EE7B7;
+  font-size:14.5px;font-weight:800;line-height:1.35;
+  padding:12px 18px;border-radius:12px;cursor:pointer;white-space:nowrap;
+  transition:all .15s ease;
+}
+.bc-hack__btn.is-on{background:#34D399;color:#05140E;border-color:#34D399}
 
-/* Receipt Hero */
-.bc-rec{background:#06080E;border:1px solid #242E42;border-radius:15px;padding:16px}
-.bc-rec__head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px}
-.bc-rec__kicker{display:block;font:700 11px ui-monospace,Menlo,monospace;color:#FF8B91;letter-spacing:.06em;margin-bottom:4px}
-.bc-rec__head h3{margin:0 0 4px;font-size:18px;color:#F7FAFF}
-.bc-rec__spec{margin:0;font-size:12.5px;color:#93A1B8}
+/* Hero Receipt Card */
+.bc-rec{
+  background:linear-gradient(180deg,#121826 0%,#0C101A 100%);
+  border:1.5px solid rgba(255,255,255,.12);border-radius:20px;padding:24px;
+}
+.bc-rec__head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:16px}
+.bc-rec__kicker{display:block;font-size:13px;font-weight:800;color:#FF8B91;margin-bottom:6px}
+.bc-rec__head h3{margin:0 0 6px;font-size:22px;font-weight:900;color:#FFFFFF;line-height:1.35}
+.bc-rec__spec{margin:0;font-size:14.5px;color:#A5B4CB;font-weight:600}
 .bc-rec__price{text-align:end}
-.bc-rec__price b{display:block;font:900 34px/1.1 Inter,system-ui,sans-serif;color:#FFFFFF;letter-spacing:-.02em}
-.bc-rec__price span{display:block;font-size:13px;font-weight:700;color:#7DD3FC;margin-top:4px}
-.bc-reality{margin:12px 0;padding:9px 12px;border-radius:10px;background:rgba(125,211,252,.07);border:1px solid rgba(125,211,252,.22);font-size:12.6px;color:#C5E6FD;line-height:1.7}
-.bc-rec__actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
-.bc-btn{appearance:none;border:1px solid #2B354A;background:#131926;color:#EEF3FA;font:700 13px/1.4 inherit;padding:10px 15px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:all .15s ease}
-.bc-btn:hover{border-color:#7DD3FC;color:#fff}
-.bc-btn--primary{background:#E5202A;border-color:#E5202A;color:#fff;flex:1 1 220px}
-.bc-btn--primary:hover{background:#FF2E38;border-color:#FF525A}
-.bc-btn--sm{padding:8px 12px;font-size:12.2px}
+.bc-rec__price b{display:block;font:900 44px/1.05 Inter,system-ui,sans-serif;color:#FFFFFF;letter-spacing:-.025em}
+.bc-rec__price span{display:block;font-size:18px;font-weight:800;color:#38BDF8;margin-top:6px}
+.bc-reality{
+  margin:16px 0;padding:13px 16px;border-radius:13px;
+  background:rgba(56,189,248,.09);border:1px solid rgba(56,189,248,.24);
+  font-size:14.8px;color:#D4EEFF;line-height:1.8;font-weight:600;
+}
+.bc-rec__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.bc-btn{
+  appearance:none;border:1px solid rgba(255,255,255,.15);
+  background:#171F30;color:#F4F8FD;font-size:15px;font-weight:800;line-height:1.4;
+  padding:13px 20px;border-radius:13px;cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;
+  transition:all .16s ease;
+}
+.bc-btn:hover{border-color:#38BDF8;color:#fff;transform:translateY(-1px)}
+.bc-btn--primary{background:linear-gradient(135deg,#E5202A,#C4151E);border-color:#E5202A;color:#fff;flex:1 1 240px}
+.bc-btn--primary:hover{background:#FF2E38;border-color:#FF5A63;box-shadow:0 10px 26px rgba(229,32,42,.36)}
+.bc-btn--sm{padding:11px 16px;font-size:14.2px}
 
-/* Compact Comparison Table */
-.bc-cmp-wrap{margin-top:18px;background:#080B11;border:1px solid #1C2333;border-radius:15px;overflow-x:auto}
-.bc-cmp{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
-.bc-cmp th,.bc-cmp td{padding:11px 14px;border-bottom:1px solid #151B27;text-align:start;vertical-align:middle}
-.bc-cmp th{font-size:11.8px;color:#8D9BB2;background:#0D111A;font-weight:700}
-.bc-cmp tr.is-sel{background:rgba(229,32,42,.09)}
-.bc-pick-row{appearance:none;background:none;border:none;padding:0;text-align:start;color:#F3F7FC;cursor:pointer;font:inherit}
-.bc-pick-row small{display:block;font-size:11.5px;color:#8D9BB2;margin-top:2px}
-.bc-t-sub{display:block;font-size:11px;color:#7DD3FC;font-weight:600;margin-top:2px}
-.bc-pbar{height:5px;border-radius:99px;background:#18202E;overflow:hidden;margin-top:5px;min-width:90px}
-.bc-pbar span{display:block;height:100%;background:linear-gradient(90deg,#63E2B7,#E5202A);border-radius:99px}
-.bc-go{font-size:12.2px;font-weight:700;color:#63E2B7;text-decoration:none;white-space:nowrap}
-.bc-go:hover{text-decoration:underline}
+/* Spacious Model Showdown Table */
+.bc-cmp-wrap{
+  margin-top:24px;background:#101522;
+  border:1px solid rgba(255,255,255,.08);border-radius:20px;overflow-x:auto;
+}
+.bc-cmp{width:100%;border-collapse:collapse;font-size:15px;min-width:620px}
+.bc-cmp th,.bc-cmp td{padding:15px 18px;border-bottom:1px solid rgba(255,255,255,.06);text-align:start;vertical-align:middle}
+.bc-cmp th{font-size:13.8px;color:#99A8C0;background:#141B2B;font-weight:800}
+.bc-cmp tr:last-child td{border-bottom:none}
+.bc-cmp tr:hover{background:rgba(255,255,255,.025)}
+.bc-cmp tr.is-sel{background:rgba(229,32,42,.11)}
+.bc-pick-row{appearance:none;background:none;border:none;padding:0;text-align:start;color:#F8FAFE;cursor:pointer;font:inherit}
+.bc-pick-row strong{font-size:16px;font-weight:800}
+.bc-pick-row small{display:block;font-size:13.5px;color:#9BAAC2;margin-top:3px;font-weight:500}
+.bc-t-sub{display:block;font-size:13.5px;color:#7DD3FC;font-weight:700;margin-top:3px}
+.bc-pbar{height:6px;border-radius:99px;background:#1D2638;overflow:hidden;margin-top:7px;min-width:110px}
+.bc-pbar span{display:block;height:100%;background:linear-gradient(90deg,#34D399,#E5202A);border-radius:99px}
+.bc-go{font-size:14.5px;font-weight:800;color:#6EE7B7;text-decoration:none;white-space:nowrap}
+.bc-go:hover{text-decoration:underline;color:#fff}
 
-/* Mode B: Reverse Budget Planner */
-.bc-bhero{background:#090C13;border:1px solid #1D2536;border-radius:16px;padding:18px;margin-bottom:16px}
-.bc-brow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:12px}
-.bc-binput-wrap{display:flex;align-items:center;gap:8px;background:#05070B;border:1.5px solid #28344B;border-radius:12px;padding:8px 14px;flex:1 1 240px}
-.bc-binput-wrap input{background:transparent;border:none;color:#fff;font:800 22px/1.2 Inter,system-ui,sans-serif;width:100%;outline:none;direction:ltr}
-.bc-bcur{display:inline-flex;gap:4px;background:#0D121D;padding:3px;border-radius:8px;border:1px solid #222C40}
-.bc-bcur button{appearance:none;border:none;background:transparent;color:#9BA8BE;font:700 12px inherit;padding:5px 10px;border-radius:6px;cursor:pointer}
-.bc-bcur button.is-active{background:#E5202A;color:#fff}
-.bc-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.bc-plan{background:#090C13;border:1px solid #20283A;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
-.bc-plan--hot{border-color:rgba(99,226,183,.55);background:linear-gradient(160deg,rgba(99,226,183,.10),#090C13 60%)}
-.bc-plan__badge{font-size:12.2px;font-weight:800;color:#EEF3FA}
-.bc-plan__cost{font:900 28px/1.15 Inter,system-ui,sans-serif;color:#fff}
-.bc-plan__cost small{display:block;font:600 12.5px/1.5 inherit;color:#7DD3FC;margin-top:2px}
-.bc-plan__stack{margin:0;font:600 11.8px/1.5 ui-monospace,Menlo,monospace;color:#63E2B7;background:rgba(99,226,183,.08);border:1px solid rgba(99,226,183,.22);padding:6px 9px;border-radius:8px}
-.bc-plan__list{margin:0;padding-inline-start:18px;font-size:13.2px;line-height:1.85;color:#CFD8E6;flex:1}
-.bc-plan__foot{display:flex;gap:8px;padding-top:10px;border-top:1px solid #1A2130}
+/* MODE B: Redesigned Reverse Budget Planner */
+.bc-bhero{
+  background:#101522;border:1px solid rgba(255,255,255,.09);
+  border-radius:20px;padding:26px;margin-bottom:22px;
+}
+.bc-brow{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:18px}
+.bc-binput-wrap{
+  display:flex;align-items:center;gap:12px;
+  background:#070A11;border:1.5px solid rgba(255,255,255,.15);
+  border-radius:16px;padding:10px 16px;flex:1 1 320px;min-height:68px;
+}
+.bc-binput-wrap:focus-within{border-color:#38BDF8;box-shadow:0 0 0 4px rgba(56,189,248,.13)}
+.bc-binput-wrap input{
+  background:transparent;border:none;color:#FFFFFF;
+  font:900 32px/1.15 Inter,Estedad,system-ui,sans-serif;width:100%;min-width:110px;outline:none;direction:ltr;
+}
+.bc-bcur{
+  display:inline-flex;gap:5px;background:#131A29;padding:5px;
+  border-radius:12px;border:1px solid rgba(255,255,255,.10);flex-shrink:0;
+}
+.bc-bcur button{
+  appearance:none;border:none;background:transparent;color:#A6B4C9;
+  font-size:14.5px;font-weight:800;padding:9px 16px;border-radius:9px;
+  cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .15s ease;
+}
+.bc-bcur button.is-active{background:#E5202A;color:#fff;box-shadow:0 6px 18px rgba(229,32,42,.34)}
+.bc-bequiv{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 18px;border-radius:14px;
+  background:rgba(56,189,248,.10);border:1px solid rgba(56,189,248,.28);
+  color:#7DD3FC;font-size:15.5px;font-weight:800;white-space:nowrap;
+}
 
-/* Open Source Banner */
-.bc-oss{margin-top:20px;background:linear-gradient(135deg,rgba(99,226,183,.09),rgba(14,75,241,.08) 55%,rgba(229,32,42,.08));border:1px solid rgba(99,226,183,.32);border-radius:16px;padding:18px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
-.bc-oss__txt{max-width:640px}
-.bc-oss__tag{display:inline-block;font:700 11px ui-monospace,Menlo,monospace;color:#63E2B7;letter-spacing:.05em;margin-bottom:4px}
-.bc-oss__txt h2{margin:0 0 6px;font-size:17.5px;color:#F5F8FD}
-.bc-oss__txt p{margin:0;font-size:13.2px;line-height:1.8;color:#C4CFE0}
-.bc-oss__btns{display:flex;flex-wrap:wrap;gap:9px}
+/* 3 Distinct Hero Deliverable Cards */
+.bc-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.bc-plan{
+  background:#101522;border:1.5px solid rgba(255,255,255,.09);
+  border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px;
+  transition:transform .18s ease,border-color .18s ease;
+}
+.bc-plan:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.20)}
+.bc-plan--hot{
+  border-color:rgba(52,211,153,.55);
+  background:linear-gradient(170deg,rgba(52,211,153,.12),#101522 52%);
+  box-shadow:0 20px 54px rgba(16,185,129,.12);
+}
+.bc-plan__top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bc-plan__badge{font-size:14.5px;font-weight:800;color:#F3F7FC}
+.bc-plan__cap{
+  font-size:13px;font-weight:800;color:#7DD3FC;
+  background:rgba(56,189,248,.11);border:1px solid rgba(56,189,248,.26);
+  padding:5px 11px;border-radius:999px;white-space:nowrap;
+}
+.bc-plan__hero{
+  font-size:26px;font-weight:900;line-height:1.3;color:#FFFFFF;margin:2px 0 0;
+}
+.bc-plan__sub{font-size:14px;color:#9EB0C8;font-weight:600;margin:-8px 0 2px}
+.bc-split{display:flex;height:8px;border-radius:99px;overflow:hidden;background:#1B2436;gap:2px}
+.bc-split i{display:block;height:100%}
+.bc-split__leg{display:flex;flex-wrap:wrap;gap:10px;font-size:12.8px;color:#9EB0C8;font-weight:700;margin-top:-6px}
+.bc-stack-pills{display:flex;flex-wrap:wrap;gap:7px}
+.bc-stack-pill{
+  font:700 12.8px/1.35 Inter,ui-monospace,Menlo,monospace;color:#6EE7B7;
+  background:rgba(52,211,153,.09);border:1px solid rgba(52,211,153,.24);
+  padding:5px 10px;border-radius:8px;direction:ltr;
+}
+.bc-plan__list{margin:0;padding-inline-start:20px;font-size:15px;line-height:1.9;color:#DDE6F3;flex:1}
+.bc-plan__list li{margin-bottom:6px}
+.bc-plan__list b{color:#FFFFFF}
+.bc-plan__foot{display:flex;align-items:center;gap:10px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)}
+.bc-plan__foot .bc-btn--sm{flex:0 0 auto}
+.bc-plan__foot .bc-btn--primary{flex:1 1 auto}
 
-@media (max-width:920px){
+/* Open Source Community Gift Banner */
+.bc-oss{
+  margin-top:24px;
+  background:linear-gradient(135deg,rgba(52,211,153,.10),rgba(14,75,241,.09) 55%,rgba(229,32,42,.09));
+  border:1px solid rgba(52,211,153,.34);border-radius:20px;padding:24px 26px;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;
+}
+.bc-oss__txt{max-width:680px}
+.bc-oss__tag{display:inline-block;font:800 12.5px ui-monospace,Menlo,monospace;color:#6EE7B7;letter-spacing:.05em;margin-bottom:6px}
+.bc-oss__txt h2{margin:0 0 8px;font-size:20px;font-weight:900;color:#FFFFFF;line-height:1.45}
+.bc-oss__txt p{margin:0;font-size:15px;line-height:1.85;color:#D0DAEA}
+.bc-oss__btns{display:flex;flex-wrap:wrap;gap:10px}
+
+@media (max-width:1020px){
   .bc-stage,.bc-plans{grid-template-columns:1fr}
   .bc-ladder--4{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (max-width:600px){
-  .bc-shell{padding:14px}
-  .bc-switch,.bc-mods{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:640px){
+  .bc-shell{padding:16px;border-radius:20px}
+  .bc-switch{grid-template-columns:1fr}
+  .bc-mods{grid-template-columns:repeat(2,minmax(0,1fr))}
   .bc-ladder--3{grid-template-columns:1fr}
+  .bc-binput-wrap input{font-size:26px}
+  .bc-rec__price b{font-size:36px}
 }
 </style>
 </head>
@@ -214,7 +406,7 @@ a:hover{text-decoration:underline}
           <div class="bc-mods" role="group">
             <button type="button" class="bc-mod is-active" aria-pressed="true" data-mod="video">🎬 Video</button>
             <button type="button" class="bc-mod" aria-pressed="false" data-mod="image">📸 4K Photo</button>
-            <button type="button" class="bc-mod" aria-pressed="false" data-mod="audio">🎙️ Audio &amp; Dub</button>
+            <button type="button" class="bc-mod" aria-pressed="false" data-mod="audio">🎙️ Audio</button>
             <button type="button" class="bc-mod" aria-pressed="false" data-mod="code">💻 Coding</button>
           </div>
           <div id="calcControls"></div>
@@ -246,11 +438,12 @@ a:hover{text-decoration:underline}
         <div class="bc-lbl" style="margin-top:0"><span>Enter Your Budget (USD) to Get 3 Concrete 2026 Production Recipes</span><span>REVERSE BUDGET</span></div>
         <div class="bc-brow">
           <div class="bc-binput-wrap">
-            <span style="color:#63E2B7;font-weight:800;font-size:20px">$</span>
-            <input id="cBudgetInput" type="text" value="25" aria-label="Budget in USD" />
+            <span style="color:#34D399;font-weight:900;font-size:28px">$</span>
+            <input id="cBudgetInput" type="text" value="100" aria-label="Budget in USD" />
           </div>
-          <div id="cBudgetQuickChips" class="bc-mini-chips"></div>
+          <div id="cBudgetEquiv" class="bc-bequiv"></div>
         </div>
+        <div id="cBudgetQuickChips" class="bc-mini-chips" style="margin-bottom:20px"></div>
         <div class="bc-lbl"><span>What Are You Producing?</span><span>GOAL</span></div>
         <div class="bc-nl-chips" style="margin-top:0">
           <button type="button" class="bc-chip is-active" data-bgoal="reels">📱 Reels &amp; Video Ads</button>
@@ -310,8 +503,12 @@ a:hover{text-decoration:underline}
   }
   function fmtToman(usdVal) {
     var t = Math.round(usdVal * state.tomanRate);
+    if (t >= 1000000000) {
+      var b = (t / 1000000000).toFixed(2).replace(/\.?0+$/, '');
+      return toFaDigits(b) + ' میلیارد تومان';
+    }
     if (t >= 1000000) {
-      var m = (t / 1000000).toFixed(t >= 10000000 ? 1 : 2).replace(/\.00$/, '');
+      var m = (t / 1000000).toFixed(t >= 100000000 ? 0 : (t >= 10000000 ? 1 : 2)).replace(/\.0+$/, '');
       return toFaDigits(m) + ' میلیون تومان';
     }
     if (t >= 1000) {
@@ -389,11 +586,14 @@ a:hover{text-decoration:underline}
     codeDays: 22,
     codePersian: false,
     // Reverse budget planner
-    budgetUsd: 25,
+    budgetUsd: 100,
     budgetCurrency: 'usd', // 'usd' | 'toman' (FA only)
     budgetGoal: 'reels', // 'reels' | 'youtube' | 'shop' | 'coding' | 'dubbing'
-    tomanRate: 115000,
+    tomanRate: 299642,
+    liveFx: false,
+    fxManual: false,
     liveOpenRouter: false,
+    liveSource: '',
     liveCount: 0,
     nlQuery: ''
   };
@@ -752,12 +952,28 @@ a:hover{text-decoration:underline}
       p.hidden = p.getAttribute('data-view-panel') !== state.view;
     });
     var fxWrap = document.getElementById('calcFxWrap');
-    if (fxWrap) fxWrap.style.display = en ? 'none' : 'inline-flex';
+    if (fxWrap) {
+      fxWrap.style.display = en ? 'none' : 'inline-flex';
+      fxWrap.classList.toggle('is-live', !!state.liveFx && !state.fxManual);
+    }
+    var fxLbl = document.getElementById('calcFxLabel');
+    if (fxLbl && !en) {
+      fxLbl.textContent = state.fxManual ? 'دلار دلخواه:' : (state.liveFx ? 'دلار لحظه‌ای:' : 'دلار امروز:');
+    }
+    var fxInp = document.getElementById('cFxInput');
+    if (fxInp && document.activeElement !== fxInp) {
+      fxInp.value = Math.round(state.tomanRate).toLocaleString('en-US');
+    }
     var orPill = document.getElementById('calcOrPill');
     if (orPill) {
-      orPill.textContent = state.liveOpenRouter
-        ? (en ? ('● Live OpenRouter (' + state.liveCount + ' models)') : ('● قیمت زنده OpenRouter (' + fmtInt(state.liveCount) + ' مدل)'))
-        : (en ? '● Verified Dec 2026 Rates' : '● نرخ تاییدشده آذر ۱۴۰۵');
+      if (state.liveOpenRouter) {
+        var srcName = state.liveSource || 'OpenRouter';
+        orPill.textContent = en
+          ? ('● Live ' + srcName + ' (' + state.liveCount + ' models)')
+          : ('● نرخ زنده ' + srcName + ' (' + fmtInt(state.liveCount) + ' مدل)');
+      } else {
+        orPill.textContent = en ? '● Verified Dec 2026 Rates' : '● نرخ تاییدشده آذر ۱۴۰۵';
+      }
       orPill.classList.toggle('is-live', state.liveOpenRouter);
     }
   }
@@ -1024,19 +1240,31 @@ a:hover{text-decoration:underline}
     });
     var bInput = document.getElementById('cBudgetInput');
     if (bInput && document.activeElement !== bInput) {
-      bInput.value = (!en && state.budgetCurrency === 'toman') ? Math.round(B * state.tomanRate) : Math.round(B);
+      bInput.value = (!en && state.budgetCurrency === 'toman') ? Math.round(B * state.tomanRate).toLocaleString('en-US') : Math.round(B);
+    }
+    var equivEl = document.getElementById('cBudgetEquiv');
+    if (equivEl) {
+      if (en) {
+        equivEl.innerHTML = '⚡ Live 2026 API budget split · <b dir="ltr">' + fmtUsd(B) + '</b>';
+      } else if (state.budgetCurrency === 'toman') {
+        equivEl.innerHTML = 'معادل <b dir="ltr">' + fmtUsd(B) + '</b> (دلار ' + toFaDigits(Math.round(state.tomanRate).toLocaleString('en-US')) + ' تومان)';
+      } else {
+        equivEl.innerHTML = '≈ <b>' + fmtToman(B) + '</b> (دلار ' + toFaDigits(Math.round(state.tomanRate).toLocaleString('en-US')) + ' تومان)';
+      }
     }
     var chipsEl = document.getElementById('cBudgetQuickChips');
     if (chipsEl) {
       if (!en && state.budgetCurrency === 'toman') {
+        var curT = Math.round(B * state.tomanRate);
         chipsEl.innerHTML = [
-          [500000, '۵۰۰ هزار تومان'], [1500000, '۱.۵ میلیون'], [3000000, '۳ میلیون'], [10000000, '۱۰ میلیون'], [30000000, '۳۰ میلیون']
+          [2000000, '۲ میلیون تومان'], [5000000, '۵ میلیون تومان'], [10000000, '۱۰ میلیون تومان'], [30000000, '۳۰ میلیون تومان'], [100000000, '۱۰۰ میلیون تومان']
         ].map(function (x) {
-          return '<button type="button" class="bc-mchip" data-btoman="' + x[0] + '">' + x[1] + '</button>';
+          var on = Math.abs(curT - x[0]) < (x[0] * 0.08);
+          return '<button type="button" class="bc-mchip' + (on ? ' is-active' : '') + '" data-btoman="' + x[0] + '">' + x[1] + '</button>';
         }).join('');
       } else {
-        chipsEl.innerHTML = [5, 15, 30, 100, 300].map(function (v) {
-          return '<button type="button" class="bc-mchip' + (Math.round(B) === v ? ' is-active' : '') + '" data-busd="' + v + '">$' + v + '</button>';
+        chipsEl.innerHTML = [10, 25, 50, 100, 300].map(function (v) {
+          return '<button type="button" class="bc-mchip' + (Math.round(B) === v ? ' is-active' : '') + '" data-busd="' + v + '" dir="ltr">$' + v + '</button>';
         }).join('');
       }
     }
@@ -1045,38 +1273,46 @@ a:hover{text-decoration:underline}
       b.classList.toggle('is-active', b.getAttribute('data-bgoal') === state.budgetGoal);
     });
 
-    // Build 3 realistic recipes for the chosen budget (including realistic 2x retry!)
+    // Build 3 visually distinct deliverable-first recipes (including realistic 2x retry!)
     var recipes = [];
     if (state.budgetGoal === 'reels') {
-      var rEcoSec = Math.floor((B * 0.78) / (0.07 * 2.0));
-      var rProSec = Math.floor((B * 0.78) / ((0.15 * 2.0) + 0.03));
-      var rTopSec = Math.floor((B * 0.80) / ((0.35 * 2.0) + 0.03));
+      var rEcoN = Math.max(1, Math.floor((B * 0.78) / (0.07 * 2.0 * 15)));
+      var rProN = Math.max(1, Math.floor((B * 0.78) / (((0.15 * 2.0) + 0.03) * 15)));
+      var rTopN = Math.max(1, Math.floor((B * 0.80) / (((0.35 * 2.0) + 0.03) * 15)));
       recipes = [
         {
           tier: 'eco', badgeFa: '🟢 اقتصادی · بیشترین تعداد ریلز', badgeEn: '🟢 Economy · Max Volume',
+          heroFa: fmtInt(rEcoN) + ' ریلز ۱۵ ثانیه‌ای', heroEn: fmtInt(rEcoN) + ' Reels (15s · 720p)',
+          subFa: 'حداکثر تعداد خروجی با لحاظ ۲× برداشت مجدد', subEn: 'Maximum monthly volume w/ 2× retry',
+          split: [{ pct: 78, color: '#38BDF8', fa: 'ویدیو ۷۸٪', en: 'Video 78%' }, { pct: 15, color: '#A78BFA', fa: 'کاور ۱۵٪', en: 'Covers 15%' }, { pct: 7, color: '#34D399', fa: 'صدا ۷٪', en: 'Voice 7%' }],
+          models: ['Gemini Omni 1.2 Flash', 'Flux 3 Klein', 'Gemini 3.8 TTS'],
           stack: 'Gemini Omni 1.2 Flash + Flux 3 Klein + Gemini 3.8 TTS',
           itemsFa: [
-            'حدود <b>' + fmtInt(Math.max(1, Math.floor(rEcoSec / 15))) + ' ریلز ۱۵ ثانیه‌ای</b> (۷۲۰p با لحاظ ۲× برداشت مجدد)',
-            '<b>' + fmtInt(Math.max(5, Math.floor((B * 0.15) / 0.015))) + ' کاور و عکس</b> محصول برای استوری و پست',
-            '<b>' + fmtInt(Math.max(5, Math.floor((B * 0.07) / 0.02))) + ' دقیقه</b> نریشن فارسی سریع'
+            '<b>' + fmtInt(rEcoN) + ' ریلز ۱۵ ثانیه‌ای</b> (۷۲۰p با لحاظ ۲× برداشت مجدد)',
+            '<b>' + fmtInt(Math.max(5, Math.floor((B * 0.15) / 0.015))) + ' کاور و عکس محصول</b> برای استوری و پست',
+            '<b>' + fmtInt(Math.max(5, Math.floor((B * 0.07) / 0.02))) + ' دقیقه</b> نریشن فارسی روان'
           ],
           itemsEn: [
-            '~<b>' + fmtInt(Math.max(1, Math.floor(rEcoSec / 15))) + ' fifteen-sec Reels</b> (720p w/ 2× real retry)',
+            '<b>' + fmtInt(rEcoN) + ' fifteen-sec Reels</b> (720p w/ 2× real retry)',
             '<b>' + fmtInt(Math.max(5, Math.floor((B * 0.15) / 0.015))) + ' ad stills</b> for covers & carousels',
             '<b>' + fmtInt(Math.max(5, Math.floor((B * 0.07) / 0.02))) + ' min</b> expressive narration'
           ],
           modelId: 'google/gemini-omni-1.2-flash', tab: 'video'
         },
         {
-          tier: 'pro', badgeFa: '🟡 پیشنهاد کارگردان‌ها (هک ۴K)', badgeEn: '🟡 Director Sweet Spot (4K Hack)',
+          tier: 'pro', badgeFa: '⭐ پیشنهاد کارگردان‌ها (هک ۴K)', badgeEn: '⭐ Director Sweet Spot (4K Hack)',
+          heroFa: fmtInt(rProN) + ' ریلز تبلیغاتی ۴K', heroEn: fmtInt(rProN) + ' Crisp 4K Ad Reels',
+          subFa: 'تولید ۷۲۰p + آپ‌اسکیل ۴K فقط روی کات نهایی', subEn: '720p drafts + 4K upscale on final cut only',
+          split: [{ pct: 78, color: '#34D399', fa: 'ویدیو ۴K ۷۸٪', en: '4K Video 78%' }, { pct: 12, color: '#38BDF8', fa: 'عکس ۱۲٪', en: 'Stills 12%' }, { pct: 10, color: '#F59E0B', fa: 'صدا ۱۰٪', en: 'Voice 10%' }],
+          models: ['Flux 3 Video (720p)', 'FLUX Upscale 4K', 'ElevenLabs v4'],
           stack: 'Flux 3 Video (720p) + FLUX Upscale 4K + ElevenLabs v4',
           itemsFa: [
-            'حدود <b>' + fmtInt(Math.max(1, Math.floor(rProSec / 15))) + ' ریلز ۴K تبلیغاتی</b> (تولید ۷۲۰p + آپ‌اسکیل ۴K نهایی)',
+            '<b>' + fmtInt(rProN) + ' ریلز ۴K تبلیغاتی</b> (۷۲۰p + آپ‌اسکیل ۴K نهایی)',
             '<b>' + fmtInt(Math.max(3, Math.floor((B * 0.12) / 0.04))) + ' عکس کلوزآپ محصول</b> با Flux 3.1 Image',
             '<b>' + fmtInt(Math.max(2, Math.floor((B * 0.10) / 0.18))) + ' دقیقه</b> نریشن استودیویی گرم ElevenLabs v4'
           ],
           itemsEn: [
-            '~<b>' + fmtInt(Math.max(1, Math.floor(rProSec / 15))) + ' crisp 4K ad Reels</b> (720p draft + 4K final upscale)',
+            '<b>' + fmtInt(rProN) + ' crisp 4K ad Reels</b> (720p draft + 4K final upscale)',
             '<b>' + fmtInt(Math.max(3, Math.floor((B * 0.12) / 0.04))) + ' hero product photos</b> via Flux 3.1 Image',
             '<b>' + fmtInt(Math.max(2, Math.floor((B * 0.10) / 0.18))) + ' min</b> broadcast ElevenLabs v4 voiceover'
           ],
@@ -1084,14 +1320,18 @@ a:hover{text-decoration:underline}
         },
         {
           tier: 'top', badgeFa: '🔴 سینمایی پرچمدار + صدای بومی', badgeEn: '🔴 Flagship Cinema + Native Audio',
+          heroFa: fmtInt(rTopN) + ' تیزر سینمایی ۴K', heroEn: fmtInt(rTopN) + ' Flagship 4K Spots',
+          subFa: 'فیزیک واقعی، دیالوگ همگام و موسیقی ۴۸kHz', subEn: 'Photoreal physics, native dialogue & score',
+          split: [{ pct: 80, color: '#E5202A', fa: 'سینما ۸۰٪', en: 'Cinema 80%' }, { pct: 12, color: '#38BDF8', fa: 'کی‌فریم ۱۲٪', en: 'Frames 12%' }, { pct: 8, color: '#A78BFA', fa: 'موسیقی ۸٪', en: 'Score 8%' }],
+          models: ['Seedance 2.5', 'Veo 3.1', 'FLUX Upscale 4K', 'Lyria 3 Pro'],
           stack: 'Seedance 2.5 / Veo 3.1 + FLUX Upscale 4K + Lyria 3 Pro',
           itemsFa: [
-            'حدود <b>' + fmtInt(Math.max(1, Math.floor(rTopSec / 15))) + ' شات ۱۵ ثانیه‌ای سینمایی ۴K</b> با صدای محیط و دیالوگ',
+            '<b>' + fmtInt(rTopN) + ' شات ۱۵ ثانیه‌ای سینمایی ۴K</b> با صدای محیط و دیالوگ',
             '<b>' + fmtInt(Math.max(2, Math.floor((B * 0.12) / 0.10))) + ' کی‌فریم ۴K</b> با GPT Image 2.6 / Nano Banana 2.1',
-            '<b>' + fmtInt(Math.max(2, Math.floor((B * 0.08) / 0.06))) + ' موسیقی اختصاصی ۴۸kHz</b> با Lyria 3 Pro'
+            '<b>' + fmtInt(Math.max(2, Math.floor((B * 0.08) / 0.06))) + ' ترک موسیقی اختصاصی</b> با Lyria 3 Pro'
           ],
           itemsEn: [
-            '~<b>' + fmtInt(Math.max(1, Math.floor(rTopSec / 15))) + ' flagship 15s 4K cinema shots</b> with native audio',
+            '<b>' + fmtInt(rTopN) + ' flagship 15s 4K cinema shots</b> with native audio',
             '<b>' + fmtInt(Math.max(2, Math.floor((B * 0.12) / 0.10))) + ' 4K hero keyframes</b> via GPT Image 2.6 / Nano Banana 2.1',
             '<b>' + fmtInt(Math.max(2, Math.floor((B * 0.08) / 0.06))) + ' custom 48kHz scores</b> via Lyria 3 Pro'
           ],
@@ -1099,30 +1339,41 @@ a:hover{text-decoration:underline}
         }
       ];
     } else if (state.budgetGoal === 'shop') {
+      var sEco = Math.max(5, Math.floor((B * 0.75) / (0.015 * 2)));
+      var sPro = Math.max(4, Math.floor((B * 0.55) / (0.05 * 2)));
+      var sTop = Math.max(1, Math.floor((B * 0.55) / (0.15 * 10)));
       recipes = [
         {
           tier: 'eco', badgeFa: '🟢 اقتصادی · کاتالوگ انبوه', badgeEn: '🟢 Economy · High-Volume Catalog',
+          heroFa: fmtInt(sEco) + ' عکس محصول تمیز', heroEn: fmtInt(sEco) + ' Product Photos',
+          subFa: 'عالی برای فروشگاه‌های پرتنوع و دیجی‌کالا', subEn: 'High-SKU catalogs with 2 drafts per item',
+          split: [{ pct: 75, color: '#38BDF8', fa: 'عکس محصول ۷۵٪', en: 'Catalog 75%' }, { pct: 25, color: '#34D399', fa: 'بنر ۲۵٪', en: 'Banners 25%' }],
+          models: ['Flux 3 Klein', 'GPT Image 2.6 Flare'],
           stack: 'Flux 3 Klein + GPT Image 2.6 Flare',
           itemsFa: [
-            '<b>' + fmtInt(Math.floor((B * 0.75) / (0.015 * 2))) + ' عکس محصول تمیز</b> (با ۲ اتود برای هر محصول)',
-            '<b>' + fmtInt(Math.floor((B * 0.25) / 0.03)) + ' بنر تبلیغاتی</b> استوری و دیجی‌کالا'
+            '<b>' + fmtInt(sEco) + ' عکس محصول تمیز</b> (با ۲ اتود برای هر محصول)',
+            '<b>' + fmtInt(Math.floor((B * 0.25) / 0.03)) + ' بنر تبلیغاتی</b> استوری و صفحهٔ اول فروشگاه'
           ],
           itemsEn: [
-            '<b>' + fmtInt(Math.floor((B * 0.75) / (0.015 * 2))) + ' clean product photos</b> (2 variations each)',
+            '<b>' + fmtInt(sEco) + ' clean product photos</b> (2 variations each)',
             '<b>' + fmtInt(Math.floor((B * 0.25) / 0.03)) + ' ad banners</b> for store & socials'
           ],
           modelId: 'black-forest-labs/flux-3-image-klein', tab: 'image'
         },
         {
-          tier: 'pro', badgeFa: '🟡 استاندارد آژانسی (پرفروش‌ترین)', badgeEn: '🟡 Agency Standard (Best ROI)',
+          tier: 'pro', badgeFa: '⭐ استاندارد آژانسی (پرفروش‌ترین)', badgeEn: '⭐ Agency Standard (Best ROI)',
+          heroFa: fmtInt(sPro) + ' عکس ۴K + پوستر فارسی', heroEn: fmtInt(sPro) + ' 4K Shots + Posters',
+          subFa: 'واقع‌گرایی عکاسی + متن فارسی دقیق + لوگو SVG', subEn: 'Photoreal 4K + clean text + editable SVG',
+          split: [{ pct: 55, color: '#34D399', fa: 'عکاسی ۴K ۵۵٪', en: '4K Shots 55%' }, { pct: 30, color: '#38BDF8', fa: 'پوستر ۳۰٪', en: 'Posters 30%' }, { pct: 15, color: '#F59E0B', fa: 'وکتور ۱۵٪', en: 'SVG 15%' }],
+          models: ['Flux 3.1 Image', 'Nano Banana 2.1', 'Recraft V4.1 SVG'],
           stack: 'Flux 3.1 Image + Nano Banana 2.1 + Recraft V4.1 SVG',
           itemsFa: [
-            '<b>' + fmtInt(Math.floor((B * 0.55) / (0.05 * 2))) + ' عکس ۴K واقعی محصول</b> با Flux 3.1 Image',
+            '<b>' + fmtInt(sPro) + ' عکس ۴K واقعی محصول</b> با Flux 3.1 Image',
             '<b>' + fmtInt(Math.floor((B * 0.30) / 0.06)) + ' پوستر با متن فارسی دقیق</b> و لیبل قفل‌شده (Nano Banana 2.1)',
             '<b>' + fmtInt(Math.max(1, Math.floor((B * 0.15) / 0.08))) + ' لوگو/آیکون وکتور لایه‌باز SVG</b>'
           ],
           itemsEn: [
-            '<b>' + fmtInt(Math.floor((B * 0.55) / (0.05 * 2))) + ' photoreal 4K product shots</b> via Flux 3.1 Image',
+            '<b>' + fmtInt(sPro) + ' photoreal 4K product shots</b> via Flux 3.1 Image',
             '<b>' + fmtInt(Math.floor((B * 0.30) / 0.06)) + ' typography & face-locked posters</b> via Nano Banana 2.1',
             '<b>' + fmtInt(Math.max(1, Math.floor((B * 0.15) / 0.08))) + ' print-ready editable .SVG logos</b>'
           ],
@@ -1130,14 +1381,19 @@ a:hover{text-decoration:underline}
         },
         {
           tier: 'top', badgeFa: '🔴 کمپین کامل عکس + تیزر متحرک', badgeEn: '🔴 Full Photo + Motion Campaign',
+          heroFa: fmtInt(sTop) + ' تیزر + ' + fmtInt(Math.floor((B * 0.45) / 0.15)) + ' عکس چاپی ۴K',
+          heroEn: fmtInt(sTop) + ' Spots + ' + fmtInt(Math.floor((B * 0.45) / 0.15)) + ' 4K Ads',
+          subFa: 'عکاسی بیلبوردی + متحرک‌سازی محصولات برای تبلیغ', subEn: 'Print-grade hero ads + animated product reels',
+          split: [{ pct: 55, color: '#E5202A', fa: 'ویدیو ۵۵٪', en: 'Motion 55%' }, { pct: 45, color: '#38BDF8', fa: 'عکس ۴K ۴۵٪', en: '4K Print 45%' }],
+          models: ['GPT Image 2.6 Sunburst', 'Flux 3.1 4K', 'Veo 3.1 Fast'],
           stack: 'GPT Image 2.6 Sunburst + Flux 3.1 4K + Veo 3.1 Fast',
           itemsFa: [
             '<b>' + fmtInt(Math.floor((B * 0.45) / 0.15)) + ' عکس چاپی ۴K</b> با چیدمان چندعنصری دقیق',
-            '<b>' + fmtInt(Math.max(1, Math.floor((B * 0.55) / (0.15 * 10)))) + ' تیزر ۱۰ ثانیه‌ای متحرک</b> از روی عکس محصولات'
+            '<b>' + fmtInt(sTop) + ' تیزر ۱۰ ثانیه‌ای متحرک</b> از روی عکس محصولات با Veo 3.1 Fast'
           ],
           itemsEn: [
             '<b>' + fmtInt(Math.floor((B * 0.45) / 0.15)) + ' print-grade 4K hero ads</b> via GPT Image 2.6 Sunburst',
-            '<b>' + fmtInt(Math.max(1, Math.floor((B * 0.55) / (0.15 * 10)))) + ' ten-sec product motion videos</b> via Veo 3.1 Fast'
+            '<b>' + fmtInt(sTop) + ' ten-sec product motion videos</b> via Veo 3.1 Fast'
           ],
           modelId: 'openai/gpt-image-2.6-sunburst', tab: 'image'
         }
@@ -1148,11 +1404,15 @@ a:hover{text-decoration:underline}
       var fab = findByKey(CODE_MODELS, 'claude-fable-5.2');
       var dsHrs = Math.round(B / Math.max(0.01, computeCodeMonthly(ds, 1, 1, false).cost));
       var mixHrs = Math.round(B / Math.max(0.01, computeCodeMonthly(ds, 0.75, 1, false).cost + computeCodeMonthly(neo, 0.25, 1, false).cost));
-      var topHrs = Math.round(B / Math.max(0.01, computeCodeMonthly(fab, 1, 1, false).cost));
+      var topHrs = Math.max(1, Math.round(B / Math.max(0.01, computeCodeMonthly(fab, 1, 1, false).cost)));
       recipes = [
         {
           tier: 'eco', badgeFa: '🟢 اقتصادی · کدنویسی بی‌توقف', badgeEn: '🟢 Economy · Non-Stop Coding',
-          stack: 'DeepSeek V4.1 Flash + MiniMax M4 (Live OpenRouter)',
+          heroFa: fmtInt(dsHrs) + ' ساعت کدنویسی فعال', heroEn: fmtInt(dsHrs) + ' Hours Coding',
+          subFa: 'ارزان‌ترین موتور قدرتمند روزمره برای Cursor و Cline', subEn: 'Ultra-low-cost daily loops in Cursor & Cline',
+          split: [{ pct: 100, color: '#38BDF8', fa: 'DeepSeek V4.1 ۱۰۰٪', en: 'DeepSeek V4.1 100%' }],
+          models: ['DeepSeek V4.1 Flash', 'MiniMax M4'],
+          stack: 'DeepSeek V4.1 Flash + MiniMax M4 (Live API)',
           itemsFa: [
             'بیش از <b>' + fmtInt(dsHrs) + ' ساعت کدنویسی فعال</b> در Cursor / Cline',
             'نرخ زنده: فقط <b dir="ltr">$' + ds.inM + ' / $' + ds.outM + '</b> به ازای هر ۱ میلیون توکن',
@@ -1166,7 +1426,11 @@ a:hover{text-decoration:underline}
           modelId: ds.studioId, tab: 'chat'
         },
         {
-          tier: 'pro', badgeFa: '🟡 ترکیب طلایی ۷۵/۲۵ (پیشنهاد تیم‌ها)', badgeEn: '🟡 Golden 75/25 Hybrid Stack',
+          tier: 'pro', badgeFa: '⭐ ترکیب طلایی ۷۵/۲۵ (پیشنهاد تیم‌ها)', badgeEn: '⭐ Golden 75/25 Hybrid Stack',
+          heroFa: fmtInt(mixHrs) + ' ساعت کدنویسی حرفه‌ای', heroEn: fmtInt(mixHrs) + ' Pro Dev Hours',
+          subFa: '۷۰٪ صرفه‌جویی با قدرت رتبه ۱ Coding Agent جهان', subEn: '~70% savings powered by #1 Coding Agent',
+          split: [{ pct: 75, color: '#38BDF8', fa: 'DeepSeek ۷۵٪', en: 'DeepSeek 75%' }, { pct: 25, color: '#34D399', fa: 'Gemini 4 Neon ۲۵٪', en: 'Gemini 4 Neon 25%' }],
+          models: ['75% DeepSeek V4.1', '25% Gemini 4 Neon'],
           stack: '75% DeepSeek V4.1 Flash + 25% Gemini 4 Neon',
           itemsFa: [
             'حدود <b>' + fmtInt(mixHrs) + ' ساعت کدنویسی حرفه‌ای</b> با رتبه ۱ Coding Agent جهان',
@@ -1181,15 +1445,19 @@ a:hover{text-decoration:underline}
           modelId: neo.studioId, tab: 'chat'
         },
         {
-          tier: 'top', badgeFa: '🔴 معماری کلان و شکار سخت‌ترین باگ‌ها', badgeEn: '🔴 Frontier Architecture Only',
+          tier: 'top', badgeFa: '🔴 معماری کلان و سخت‌ترین باگ‌ها', badgeEn: '🔴 Frontier Architecture Only',
+          heroFa: fmtInt(topHrs) + ' ساعت معماری کلان', heroEn: fmtInt(topHrs) + ' Frontier Hours',
+          subFa: 'قوی‌ترین مغز کدنویسی و ریفکتور جهان (پنجره ۱M)', subEn: '#1 global IQ for high-stakes refactoring',
+          split: [{ pct: 60, color: '#E5202A', fa: 'Claude Fable 5.2 ۶۰٪', en: 'Fable 5.2 60%' }, { pct: 40, color: '#F59E0B', fa: 'GPT-6.2 Astra ۴۰٪', en: 'Astra 40%' }],
+          models: ['Claude Fable 5.2', 'GPT-6.2 Astra'],
           stack: 'Claude Fable 5.2 + GPT-6.2 Astra',
           itemsFa: [
-            'حدود <b>' + fmtInt(Math.max(1, topHrs)) + ' ساعت کار عمیق</b> با قوی‌ترین مغز معماری دنیا',
+            'حدود <b>' + fmtInt(topHrs) + ' ساعت کار عمیق</b> با قوی‌ترین مغز معماری دنیا',
             'نرخ زنده: <b dir="ltr">$' + fab.inM + ' / $' + fab.outM + '</b> به ازای ۱ میلیون توکن · پنجره ۱M',
             'بهترین انتخاب برای ریفکتورهای حساس و ممیزی امنیتی'
           ],
           itemsEn: [
-            '~<b>' + fmtInt(Math.max(1, topHrs)) + ' hours of deep architecture</b> on #1 global IQ model',
+            '~<b>' + fmtInt(topHrs) + ' hours of deep architecture</b> on #1 global IQ model',
             'Live rate: <b>$' + fab.inM + ' / $' + fab.outM + '</b> per 1M tokens · 1M context',
             'Built for high-stakes refactoring and security audits'
           ],
@@ -1197,42 +1465,57 @@ a:hover{text-decoration:underline}
         }
       ];
     } else if (state.budgetGoal === 'dubbing') {
+      var dEco = Math.max(10, Math.floor((B * 0.9) / 0.025));
+      var dPro = Math.max(1, Math.floor((B * 0.85) / 0.18));
+      var dTop = Math.max(1, Math.floor(B / 0.88));
       recipes = [
         {
           tier: 'eco', badgeFa: '🟢 نریشن و زیرنویس انبوه', badgeEn: '🟢 High-Volume Voiceover',
+          heroFa: fmtInt(dEco) + ' دقیقه نریشن فارسی', heroEn: fmtInt(dEco) + ' Min Voiceover',
+          subFa: 'فوق‌اقتصادی برای کانال‌های خبری و آموزشی روزانه', subEn: 'Ultra-fast daily narration & script translation',
+          split: [{ pct: 90, color: '#38BDF8', fa: 'گویندگی ۹۰٪', en: 'TTS 90%' }, { pct: 10, color: '#34D399', fa: 'ترجمه ۱۰٪', en: 'Trans 10%' }],
+          models: ['Gemini 3.8 Flash TTS', 'DeepSeek V4.1'],
           stack: 'Gemini 3.8 Flash TTS + DeepSeek V4.1 Translation',
           itemsFa: [
-            'حدود <b>' + fmtInt(Math.floor((B * 0.9) / 0.025)) + ' دقیقه نریشن فارسی روان</b> (مناسب کانال خبری و آموزشی)',
+            'حدود <b>' + fmtInt(dEco) + ' دقیقه نریشن فارسی روان</b> (مناسب کانال خبری و آموزشی)',
             'ترجمهٔ محاوره‌ای و هم‌وزن با DeepSeek V4.1 تقریباً رایگان'
           ],
           itemsEn: [
-            '~<b>' + fmtInt(Math.floor((B * 0.9) / 0.025)) + ' minutes of expressive TTS</b> for daily channels',
+            '~<b>' + fmtInt(dEco) + ' minutes of expressive TTS</b> for daily channels',
             'Conversational script adaptation virtually free via DeepSeek V4.1'
           ],
           modelId: 'google/gemini-3.8-flash-tts', tab: 'audio'
         },
         {
-          tier: 'pro', badgeFa: '🟡 دوبلهٔ استودیویی یوتیوب و مستند', badgeEn: '🟡 Broadcast YouTube Dubbing',
+          tier: 'pro', badgeFa: '⭐ دوبلهٔ استودیویی یوتیوب و مستند', badgeEn: '⭐ Broadcast YouTube Dubbing',
+          heroFa: fmtInt(dPro) + ' دقیقه صدای استودیویی', heroEn: fmtInt(dPro) + ' Min Broadcast Voice',
+          subFa: 'گرم‌ترین کلون صدای فارسی + موسیقی بی‌کلام ۴۸kHz', subEn: 'Warm voice cloning + custom royalty-free score',
+          split: [{ pct: 85, color: '#34D399', fa: 'ElevenLabs ۸۵٪', en: 'Voice 85%' }, { pct: 15, color: '#A78BFA', fa: 'موسیقی ۱۵٪', en: 'Music 15%' }],
+          models: ['ElevenLabs v4', 'Google Lyria 3 Pro'],
           stack: 'ElevenLabs v4 + Google Lyria 3 Pro Score',
           itemsFa: [
-            'حدود <b>' + fmtInt(Math.max(1, Math.floor((B * 0.85) / 0.18))) + ' دقیقه صدای استودیویی گرم</b> با کلون صدا',
+            'حدود <b>' + fmtInt(dPro) + ' دقیقه صدای استودیویی گرم</b> با کلون صدا',
             '<b>' + fmtInt(Math.max(2, Math.floor((B * 0.15) / 0.06))) + ' ترک موسیقی متن ۴۸kHz</b> اختصاصی بدون کپی‌رایت'
           ],
           itemsEn: [
-            '~<b>' + fmtInt(Math.max(1, Math.floor((B * 0.85) / 0.18))) + ' min broadcast voiceover</b> with voice cloning',
+            '~<b>' + fmtInt(dPro) + ' min broadcast voiceover</b> with voice cloning',
             '<b>' + fmtInt(Math.max(2, Math.floor((B * 0.15) / 0.06))) + ' custom 48kHz film scores</b> via Lyria 3 Pro'
           ],
           modelId: 'elevenlabs/eleven-v4', tab: 'audio'
         },
         {
-          tier: 'top', badgeFa: '🔴 دوبلهٔ تصویری با همگام‌سازی لب', badgeEn: '🔴 Full Lip-Sync Video Dubbing',
+          tier: 'top', badgeFa: '🔴 دوبلهٔ تصویری با لب‌خوانی دقیق', badgeEn: '🔴 Full Lip-Sync Video Dubbing',
+          heroFa: fmtInt(dTop) + ' دقیقه دوبلهٔ لب‌خوان', heroEn: fmtInt(dTop) + ' Min Lip-Sync Video',
+          subFa: 'تطبیق واقعی حرکت لب، چهره و صدای کلون‌شده', subEn: 'Facial expression + lip movement sync',
+          split: [{ pct: 80, color: '#E5202A', fa: 'HeyGen ۸۰٪', en: 'Lip-Sync 80%' }, { pct: 20, color: '#34D399', fa: 'صدای کلون ۲۰٪', en: 'Voice 20%' }],
+          models: ['HeyGen Avatar IV', 'ElevenLabs v4'],
           stack: 'HeyGen Avatar IV + ElevenLabs v4',
           itemsFa: [
-            'حدود <b>' + fmtInt(Math.max(1, Math.floor(B / 0.88))) + ' دقیقه ویدیوی دوبله‌شده با حرکت طبیعی لب (Lip-Sync)</b>',
+            'حدود <b>' + fmtInt(dTop) + ' دقیقه ویدیوی دوبله‌شده با حرکت طبیعی لب (Lip-Sync)</b>',
             'ترکیب صدای کلون‌شدهٔ ElevenLabs v4 + لب‌خوانی دقیق HeyGen Avatar IV'
           ],
           itemsEn: [
-            '~<b>' + fmtInt(Math.max(1, Math.floor(B / 0.88))) + ' minutes of full lip-synced video dubbing</b>',
+            '~<b>' + fmtInt(dTop) + ' minutes of full lip-synced video dubbing</b>',
             'ElevenLabs v4 cloned voice + HeyGen Avatar IV facial sync'
           ],
           modelId: 'heygen/avatar-iv', tab: 'avatar'
@@ -1246,6 +1529,10 @@ a:hover{text-decoration:underline}
       recipes = [
         {
           tier: 'eco', badgeFa: '🟢 مستند اقتصادی (عکس متحرک + صدا)', badgeEn: '🟢 Smart Visual Essay',
+          heroFa: fmtInt(ytEcoMin) + ' دقیقه مستند یوتیوب', heroEn: fmtInt(ytEcoMin) + ' Min Visual Essay',
+          subFa: 'ترکیب هوشمند B-roll کوتاه + اسلاید ۴K + نریشن', subEn: 'Smart blend of AI B-roll + 4K stills + voice',
+          split: [{ pct: 65, color: '#38BDF8', fa: 'ویدیو ۶۵٪', en: 'Video 65%' }, { pct: 25, color: '#A78BFA', fa: 'تصاویر ۲۵٪', en: 'Plates 25%' }, { pct: 10, color: '#34D399', fa: 'صدا ۱۰٪', en: 'Voice 10%' }],
+          models: ['Flux 3 Klein', 'Omni 1.2 Flash', 'Gemini 3.8 TTS'],
           stack: 'Flux 3 Klein + Omni 1.2 Flash + Gemini 3.8 TTS',
           itemsFa: [
             'مناسب ساخت <b>' + fmtInt(ytEcoMin) + ' دقیقه ویدیوی مستند</b> (ترکیب سکانس AI + اسلاید ۴K)',
@@ -1258,7 +1545,11 @@ a:hover{text-decoration:underline}
           modelId: 'google/gemini-omni-1.2-flash', tab: 'video'
         },
         {
-          tier: 'pro', badgeFa: '🟡 استاندارد مستند یوتیوب ۴K', badgeEn: '🟡 4K YouTube Doc Standard',
+          tier: 'pro', badgeFa: '⭐ استاندارد مستند یوتیوب ۴K', badgeEn: '⭐ 4K YouTube Doc Standard',
+          heroFa: fmtInt(ytProMin) + ' دقیقه مستند ۴K', heroEn: fmtInt(ytProMin) + ' Min 4K Documentary',
+          subFa: 'B-roll سینمایی با هک ۴K + تامبنیل + ElevenLabs', subEn: '720p→4K upscale hack + hero thumbnails + voice',
+          split: [{ pct: 65, color: '#34D399', fa: 'ویدیو ۴K ۶۵٪', en: '4K B-roll 65%' }, { pct: 15, color: '#38BDF8', fa: 'تصویر ۱۵٪', en: 'Stills 15%' }, { pct: 20, color: '#F59E0B', fa: 'صدا و موزیک ۲۰٪', en: 'Audio 20%' }],
+          models: ['Flux 3 Video (720p→4K)', 'Flux 3.1', 'ElevenLabs v4', 'Lyria 3'],
           stack: 'Flux 3 Video (720p→4K) + Flux 3.1 + ElevenLabs v4 + Lyria 3',
           itemsFa: [
             'حدود <b>' + fmtInt(ytProMin) + ' دقیقه مستند ۴K</b> (B-roll سینمایی با هک آپ‌اسکیل ۴K)',
@@ -1272,6 +1563,10 @@ a:hover{text-decoration:underline}
         },
         {
           tier: 'top', badgeFa: '🔴 مستند تمام‌سینمایی (تراز Netflix)', badgeEn: '🔴 Full Cinema Documentary',
+          heroFa: fmtInt(ytTopMin) + ' دقیقه سینمایی Netflix', heroEn: fmtInt(ytTopMin) + ' Min Cinema Doc',
+          subFa: 'سکانس‌های تمام‌متحرک با فیزیک واقعی و صدای بومی', subEn: 'Full-motion flagship cinema + orchestral stems',
+          split: [{ pct: 70, color: '#E5202A', fa: 'سینما ۷۰٪', en: 'Cinema 70%' }, { pct: 15, color: '#38BDF8', fa: 'تامبنیل ۱۵٪', en: 'Keyframes 15%' }, { pct: 15, color: '#A78BFA', fa: 'صدا ۱۵٪', en: 'Score 15%' }],
+          models: ['Veo 3.1', 'Seedance 2.5', 'ElevenLabs v4', 'Lyria 3 Pro'],
           stack: 'Veo 3.1 + Seedance 2.5 + ElevenLabs v4 + Lyria 3 Pro',
           itemsFa: [
             'حدود <b>' + fmtInt(ytTopMin) + ' دقیقه سکانس سینمایی تمام‌متحرک</b> با فیزیک واقعی و صدای بومی',
@@ -1288,17 +1583,31 @@ a:hover{text-decoration:underline}
 
     var cardsEl = document.getElementById('cBudgetCards');
     if (cardsEl) {
+      var capTag = en ? fmtUsd(B) : ('<b dir="ltr">' + fmtUsd(B) + '</b> · ' + fmtToman(B));
       cardsEl.innerHTML = recipes.map(function (r, idx) {
         var list = (en ? r.itemsEn : r.itemsFa).map(function (li) { return '<li>' + li + '</li>'; }).join('');
-        var cls = idx === 1 ? ' bc-plan bc-plan--hot' : ' bc-plan';
+        var cls = idx === 1 ? 'bc-plan bc-plan--hot' : 'bc-plan';
         var href = studioPrefix() + '?model=' + encodeURIComponent(r.modelId) + '#' + r.tab;
+        var splitBar = '<div class="bc-split">' + (r.split || []).map(function (s) {
+          return '<i style="width:' + s.pct + '%;background:' + s.color + '"></i>';
+        }).join('') + '</div>';
+        var splitLeg = '<div class="bc-split__leg">' + (r.split || []).map(function (s) {
+          return '<span style="color:' + s.color + '">● ' + escHtml(en ? s.en : s.fa) + '</span>';
+        }).join('') + '</div>';
+        var pills = '<div class="bc-stack-pills">' + (r.models || []).map(function (m) {
+          return '<span class="bc-stack-pill">' + escHtml(m) + '</span>';
+        }).join('') + '</div>';
         return '<article class="' + cls + '">' +
-          '<span class="bc-plan__badge">' + escHtml(en ? r.badgeEn : r.badgeFa) + '</span>' +
-          '<div class="bc-plan__cost" dir="ltr">' + fmtUsd(B) + (!en ? '<small dir="rtl">' + fmtToman(B) + '</small>' : '') + '</div>' +
-          '<p class="bc-plan__stack" dir="ltr">' + escHtml(r.stack) + '</p>' +
+          '<div class="bc-plan__top">' +
+            '<span class="bc-plan__badge">' + escHtml(en ? r.badgeEn : r.badgeFa) + '</span>' +
+            '<span class="bc-plan__cap">' + capTag + '</span>' +
+          '</div>' +
+          '<h3 class="bc-plan__hero">' + escHtml(en ? r.heroEn : r.heroFa) + '</h3>' +
+          '<p class="bc-plan__sub">' + escHtml(en ? r.subEn : r.subFa) + '</p>' +
+          splitBar + splitLeg + pills +
           '<ul class="bc-plan__list">' + list + '</ul>' +
           '<div class="bc-plan__foot">' +
-            '<button type="button" class="bc-btn bc-btn--sm" data-plan-png="' + idx + '">📸 PNG</button>' +
+            '<button type="button" class="bc-btn bc-btn--sm" data-plan-png="' + idx + '">📸 ' + (en ? 'PNG' : 'فاکتور PNG') + '</button>' +
             '<a class="bc-btn bc-btn--primary bc-btn--sm" href="' + escHtml(href) + '">' + (en ? 'Start Stack ' : 'شروع در استودیو ') + arrow + '</a>' +
           '</div>' +
         '</article>';
@@ -1372,7 +1681,7 @@ a:hover{text-decoration:underline}
     else if (el.id === 'cCodeHrs') { state.codeHoursDay = parseInt(el.value, 10) || 2; renderProjectMode(); }
     else if (el.id === 'cFxInput') {
       var n = parseFloat(toEnDigits(el.value).replace(/[^\d.]/g, ''));
-      if (n >= 1000) { state.tomanRate = n; renderProjectMode(); renderBudgetMode(); }
+      if (n >= 10000) { state.tomanRate = n; state.fxManual = true; renderTopBar(); renderProjectMode(); renderBudgetMode(); }
     } else if (el.id === 'cBudgetInput') {
       var v = parseFloat(toEnDigits(el.value).replace(/[^\d.]/g, ''));
       if (v > 0) {
@@ -1394,12 +1703,62 @@ a:hover{text-decoration:underline}
 
   window.addEventListener('nvx:lang', renderAll);
 
-  // ---------- LIVE OPENROUTER API SYNC (ZERO SERVER COST, OPEN CORS) ----------
+  // ---------- LIVE FX (NAVIDIX BACKEND) + LIVE MODEL RATES (OPENROUTER + NAVIDIX MIRROR) ----------
+  function isNavidixHost() {
+    return /(?:^|\.)navidixstudio\.com$/i.test(location.hostname || '');
+  }
+
+  function syncNavidixFx() {
+    if (isEn() || !isNavidixHost()) return;
+    var req = (window.NVX_STORE && typeof window.NVX_STORE.status === 'function')
+      ? window.NVX_STORE.status()
+      : fetch('https://api.navidixstudio.com/v1/store/status', { headers: { Accept: 'application/json' }, credentials: 'omit' })
+          .then(function (r) { return r.ok ? r.json() : null; });
+    Promise.resolve(req).then(function (data) {
+      var rate = data && data.price && Number(data.price.usd_toman);
+      if (isFinite(rate) && rate >= 10000) {
+        state.liveFx = true;
+        if (!state.fxManual) state.tomanRate = Math.round(rate);
+        renderAll();
+      }
+    }).catch(function () {});
+  }
+
+  function syncNavidixModelsFallback() {
+    if (state.liveOpenRouter || !isNavidixHost()) return;
+    fetch('https://api.navidixstudio.com/v1/models', { headers: { Accept: 'application/json' }, credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (json) {
+        if (state.liveOpenRouter) return;
+        var items = json && (json.items || json.data);
+        if (!Array.isArray(items) || !items.length) return;
+        var byName = {};
+        items.forEach(function (m) { if (m && m.name) byName[m.name] = m; });
+        var SCALE = 0.0473544; // Exact ratio between Navidix gateway unit & upstream USD/1M
+        var updated = 0;
+        CODE_MODELS.forEach(function (cm) {
+          var live = byName[cm.id] || byName[cm.studioId];
+          if (live && Number(live.input_price) > 0 && Number(live.output_price) > 0) {
+            cm.inM = +(Number(live.input_price) / SCALE).toFixed(3);
+            cm.outM = +(Number(live.output_price) / SCALE).toFixed(3);
+            updated++;
+          }
+        });
+        if (updated > 0) {
+          state.liveOpenRouter = true;
+          state.liveSource = 'Navidix API';
+          state.liveCount = items.length;
+          renderAll();
+        }
+      })
+      .catch(function () {});
+  }
+
   function syncOpenRouter() {
     fetch('https://openrouter.ai/api/v1/models')
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (json) {
-        if (!json || !Array.isArray(json.data)) return;
+        if (!json || !Array.isArray(json.data)) { syncNavidixModelsFallback(); return; }
         var byId = {};
         json.data.forEach(function (m) { if (m && m.id && m.pricing) byId[m.id] = m; });
         var updated = 0;
@@ -1418,16 +1777,20 @@ a:hover{text-decoration:underline}
         });
         if (updated > 0) {
           state.liveOpenRouter = true;
+          state.liveSource = 'OpenRouter';
           state.liveCount = json.data.length;
           renderAll();
+        } else {
+          syncNavidixModelsFallback();
         }
       })
-      .catch(function () {});
+      .catch(function () { syncNavidixModelsFallback(); });
   }
 
   function boot() {
     window.__NVX_BC_BOOTED = true;
     renderAll();
+    syncNavidixFx();
     syncOpenRouter();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
