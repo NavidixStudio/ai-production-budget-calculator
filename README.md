@@ -30,6 +30,10 @@ tags:
 [![Zero Dependencies](https://img.shields.io/badge/Offline_HTML-Single_File_App-7DD3FC?style=for-the-badge)](./index.html)
 [![License: MIT](https://img.shields.io/badge/License-MIT-FCD34D?style=for-the-badge)](./LICENSE)
 
+<br />
+
+<img src="./demo.gif" alt="AI Production Cost & Reverse-Budget Calculator Live Demo (4K Upscale Hack + Reverse Budget)" width="880" />
+
 </div>
 
 ---
