@@ -574,7 +574,7 @@ a:hover{text-decoration:underline}
     videoMin: 15,
     videoRes: '4k',
     videoAudio: true,
-    use4kHack: true,
+    use4kHack: false,
     retry: 2.5,
     imageModel: 'flux-3-1',
     imageCount: 50,
@@ -737,10 +737,21 @@ a:hover{text-decoration:underline}
     if (state.modality === 'video') {
       var vm = findByKey(VIDEO_MODELS, state.videoModel);
       var vc = computeVideoCost(vm, state.videoMin, state.videoRes, state.videoAudio, state.retry, state.use4kHack);
-      var tradUsd = Math.max(450, state.videoMin * 180);
+      var tradUsd = Math.max(800, state.videoMin * 450);
+      var unitRate = (vm.r[state.videoRes] || vm.r['1080p']) + (state.videoAudio ? vm.audioExtra : 0);
+      var draftCost = vc.sec * state.retry * (vm.r['720p'] + (state.videoAudio ? vm.audioExtra : 0));
+      var upCost = vc.sec * VIDEO_UPSCALE_4K_PER_SEC;
+      var formula = vc.useHack
+        ? (en
+            ? ('720p takes (' + fmtUsd(draftCost) + ') + 4K upscale on final ' + state.videoMin + 'm (' + fmtUsd(upCost) + ') = ' + fmtUsd(vc.finalCost))
+            : ('تولید برداشت‌ها در 720p (' + fmtUsd(draftCost) + ') + آپ‌اسکیل 4K فقط روی ' + toFaDigits(state.videoMin) + ' دقیقه نهایی (' + fmtUsd(upCost) + ') = ' + fmtUsd(vc.finalCost)))
+        : (en
+            ? (Math.round(vc.sec) + 's × ' + state.retry + '× takes × $' + unitRate.toFixed(2) + '/s = ' + fmtUsd(vc.finalCost))
+            : (fmtInt(vc.sec) + ' ثانیه × ' + toFaDigits(state.retry) + ' برداشت × $' + unitRate.toFixed(2) + ' هر ثانیه = ' + fmtUsd(vc.finalCost)));
       return {
         title: en ? (state.videoMin + ' min Video · ' + vm.name) : (toFaDigits(state.videoMin) + ' دقیقه ویدیو · ' + vm.name),
-        spec: (state.videoRes.toUpperCase()) + (state.videoAudio ? (en ? ' + Native Audio' : ' + صدای بومی') : (en ? ' Silent' : ' بی‌صدا')) + ' · ' + (en ? ('Retry ' + state.retry + '×') : ('برداشت مجدد ' + toFaDigits(state.retry) + '×')),
+        spec: (vc.useHack ? (en ? '720p Draft → 4K Upscale Hack' : 'هک ۴K (ساخت ۷۲۰p + آپ‌اسکیل ۴K نهایی)') : (state.videoRes.toUpperCase() + (state.videoRes === '4k' ? (en ? ' Native' : ' بومی') : ''))) + (state.videoAudio ? (en ? ' + Native Audio' : ' + صدای بومی') : (en ? ' Silent' : ' بی‌صدا')) + ' · ' + (en ? ('Retry ' + state.retry + '×') : ('برداشت مجدد ' + toFaDigits(state.retry) + '×')),
+        formula: formula,
         modelId: vm.id,
         tab: 'video',
         cost: vc.finalCost,
@@ -753,10 +764,19 @@ a:hover{text-decoration:underline}
     if (state.modality === 'image') {
       var im = findByKey(IMAGE_MODELS, state.imageModel);
       var ic = computeImageCost(im, state.imageCount, state.imageRes, state.retry, state.use4kHack);
-      var tradImg = Math.max(150, state.imageCount * 14);
+      var tradImg = Math.max(200, state.imageCount * 16);
+      var imgRate = im.r[state.imageRes] || im.r['4k'];
+      var imgFormula = ic.useHack
+        ? (en
+            ? ('1K drafts (' + fmtUsd(state.imageCount * state.retry * im.r['1k']) + ') + 4K upscale on final ' + state.imageCount + ' picks (' + fmtUsd(state.imageCount * IMAGE_UPSCALE_4K_EACH) + ')')
+            : ('تولید اتودها در 1K (' + fmtUsd(state.imageCount * state.retry * im.r['1k']) + ') + آپ‌اسکیل 4K فقط روی ' + fmtInt(state.imageCount) + ' عکس نهایی (' + fmtUsd(state.imageCount * IMAGE_UPSCALE_4K_EACH) + ')'))
+        : (en
+            ? (state.imageCount + ' images × ' + state.retry + '× drafts × $' + imgRate.toFixed(3) + ' = ' + fmtUsd(ic.finalCost))
+            : (fmtInt(state.imageCount) + ' عکس × ' + toFaDigits(state.retry) + ' اتود × $' + imgRate.toFixed(3) + ' = ' + fmtUsd(ic.finalCost)));
       return {
         title: en ? (state.imageCount + ' Images · ' + im.name) : (fmtInt(state.imageCount) + ' عکس · ' + im.name),
-        spec: state.imageRes.toUpperCase() + ' · ' + (en ? ('Draft factor ' + state.retry + '×') : ('تست/برداشت ' + toFaDigits(state.retry) + '×')),
+        spec: (ic.useHack ? (en ? '1K Draft → 4K Upscale Hack' : 'هک ۴K (اتود ۱K + آپ‌اسکیل ۴K نهایی)') : state.imageRes.toUpperCase()) + ' · ' + (en ? ('Draft factor ' + state.retry + '×') : ('تست/برداشت ' + toFaDigits(state.retry) + '×')),
+        formula: imgFormula,
         modelId: im.id,
         tab: 'image',
         cost: ic.finalCost,
@@ -1133,16 +1153,26 @@ a:hover{text-decoration:underline}
 
     var receipt = document.getElementById('calcReceipt');
     if (receipt) {
-      var vsPct = Math.max(55, Math.min(99, Math.round((1 - (sum.cost / sum.tradUsd)) * 100)));
+      var vsPct = Math.max(15, Math.min(99, Math.round((1 - (sum.cost / sum.tradUsd)) * 100)));
       var runHref = studioPrefix() + '?model=' + encodeURIComponent(sum.modelId) + '#' + sum.tab;
+      var hackBadgeHtml = (sum.hack && sum.hack.useHack && sum.hack.saved > 0.5)
+        ? ('<div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:6px;padding:4px 10px;border-radius:999px;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.4);color:#6EE7B7;font-size:12.5px;font-weight:800">' +
+           '<span>🔥 ' + (en ? ('4K Hack Applied · Saved ' + sum.hack.savedPct + '%') : ('هک ۴K فعال · ' + toFaDigits(sum.hack.savedPct) + '٪ ارزان‌تر از ')) + '</span>' +
+           '<s dir="ltr" style="color:#9CB3C9">' + fmtUsd(sum.direct) + '</s></div>')
+        : '';
+      var formulaHtml = sum.formula
+        ? ('<div style="margin:12px 0 0;padding:10px 14px;border-radius:11px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);font-size:13.8px;color:#C8D6E8;line-height:1.75">' +
+           '<b style="color:#6EE7B7">' + (en ? 'Math: ' : 'محاسبهٔ شفاف: ') + '</b>' + escHtml(sum.formula) + '</div>')
+        : '';
       receipt.innerHTML =
         '<div class="bc-rec__head">' +
-          '<div><span class="bc-rec__kicker">' + (en ? 'ESTIMATED TOTAL' : 'برآورد شفاف هزینه پروژه') + '</span><h3>' + escHtml(sum.title) + '</h3><p class="bc-rec__spec">' + escHtml(sum.spec) + '</p></div>' +
+          '<div><span class="bc-rec__kicker">' + (en ? 'ESTIMATED TOTAL' : 'برآورد شفاف هزینه پروژه') + '</span>' + hackBadgeHtml + '<h3>' + escHtml(sum.title) + '</h3><p class="bc-rec__spec">' + escHtml(sum.spec) + '</p></div>' +
           '<div class="bc-rec__price">' +
             '<b dir="ltr">' + fmtUsd(sum.cost) + '</b>' +
             (!en ? '<span dir="rtl">≈ ' + fmtToman(sum.cost) + '</span>' : '<span>USD API Reference</span>') +
           '</div>' +
         '</div>' +
+        formulaHtml +
         '<div class="bc-reality">' +
           '<span>⚡ ' + (en
             ? ('Real-world studio / crew equivalent: ~' + fmtUsd(sum.tradUsd) + '+ → <b>' + vsPct + '% cheaper</b> with AI')
@@ -1162,7 +1192,10 @@ a:hover{text-decoration:underline}
       if (state.modality === 'video') {
         var vList = VIDEO_MODELS.map(function (m) {
           var c = computeVideoCost(m, state.videoMin, state.videoRes, state.videoAudio, state.retry, state.use4kHack);
-          return { m: m, total: c.finalCost, rate: m.r[state.videoRes] + (state.videoAudio ? m.audioExtra : 0) };
+          var rateStr = c.useHack
+            ? ('$' + (m.r['720p'] + (state.videoAudio ? m.audioExtra : 0)).toFixed(2) + '/s + 4K↑')
+            : ('$' + (m.r[state.videoRes] + (state.videoAudio ? m.audioExtra : 0)).toFixed(2) + '/s');
+          return { m: m, total: c.finalCost, rateStr: rateStr };
         }).sort(function (a, b) { return a.total - b.total; });
         var vMax = vList[vList.length - 1].total || 1;
         rowsHtml = vList.map(function (x) {
@@ -1170,7 +1203,7 @@ a:hover{text-decoration:underline}
           var pct = Math.max(6, Math.round((x.total / vMax) * 100));
           return '<tr' + sel + '>' +
             '<td><button type="button" class="bc-pick-row" data-pick-v="' + x.m.key + '"><strong dir="ltr">' + escHtml(x.m.name) + '</strong><small>' + escHtml(en ? x.m.noteEn : x.m.noteFa) + '</small></button></td>' +
-            '<td dir="ltr">$' + x.rate.toFixed(2) + '/s</td>' +
+            '<td dir="ltr">' + x.rateStr + '</td>' +
             '<td dir="ltr"><strong>' + fmtUsd(x.total) + '</strong>' + (!en ? '<small class="bc-t-sub" dir="rtl">' + fmtToman(x.total) + '</small>' : '') + '<div class="bc-pbar"><span style="width:' + pct + '%"></span></div></td>' +
             '<td><a class="bc-go" href="' + escHtml(studioPrefix() + '?model=' + encodeURIComponent(x.m.id) + '#video') + '">' + (en ? 'Run ' : 'اجرا ') + arrow + '</a></td>' +
           '</tr>';
@@ -1178,7 +1211,8 @@ a:hover{text-decoration:underline}
       } else if (state.modality === 'image') {
         var iList = IMAGE_MODELS.map(function (m) {
           var c = computeImageCost(m, state.imageCount, state.imageRes, state.retry, state.use4kHack);
-          return { m: m, total: c.finalCost, rate: m.r[state.imageRes] };
+          var rateStr = c.useHack ? ('$' + m.r['1k'].toFixed(3) + ' + 4K↑') : ('$' + m.r[state.imageRes].toFixed(3) + '/img');
+          return { m: m, total: c.finalCost, rateStr: rateStr };
         }).sort(function (a, b) { return a.total - b.total; });
         var iMax = iList[iList.length - 1].total || 1;
         rowsHtml = iList.map(function (x) {
@@ -1186,7 +1220,7 @@ a:hover{text-decoration:underline}
           var pct = Math.max(6, Math.round((x.total / iMax) * 100));
           return '<tr' + sel + '>' +
             '<td><button type="button" class="bc-pick-row" data-pick-i="' + x.m.key + '"><strong dir="ltr">' + escHtml(x.m.name) + '</strong><small>' + escHtml(en ? x.m.noteEn : x.m.noteFa) + '</small></button></td>' +
-            '<td dir="ltr">$' + x.rate.toFixed(3) + '/img</td>' +
+            '<td dir="ltr">' + x.rateStr + '</td>' +
             '<td dir="ltr"><strong>' + fmtUsd(x.total) + '</strong>' + (!en ? '<small class="bc-t-sub" dir="rtl">' + fmtToman(x.total) + '</small>' : '') + '<div class="bc-pbar"><span style="width:' + pct + '%"></span></div></td>' +
             '<td><a class="bc-go" href="' + escHtml(studioPrefix() + '?model=' + encodeURIComponent(x.m.id) + '#image') + '">' + (en ? 'Run ' : 'اجرا ') + arrow + '</a></td>' +
           '</tr>';
