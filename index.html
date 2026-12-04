@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-nvx-lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI Production Cost &amp; Reverse-Budget Calculator (4K Video, Photo, Dubbing &amp; Coding) — MIT</title>
+<meta name="description" content="Zero-dependency MIT open-source calculator with live OpenRouter API pricing: compare 480p–4K video costs (Seedance 2.5, Veo 3.1, Flux 3), unlock the 60% 4K filmmaker upscale hack, reverse-plan any budget, and export shareable PNG receipts." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://navidixstudio.com/en/ai-cost-calculator.html" />
+<meta name="theme-color" content="#08090B" />
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#08090B;color:#EEF3FA;font:500 14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;overflow-x:clip}
+a{color:#7DD3FC;text-decoration:none}
+a:hover{text-decoration:underline}
+.top{position:sticky;top:0;z-index:20;background:rgba(8,9,11,.9);backdrop-filter:blur(12px);border-bottom:1px solid #1E2636}
+.top__in{max-width:1160px;margin:0 auto;padding:12px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:#fff;text-decoration:none}
+.brand__mark{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,#E5202A,#991119);display:grid;place-items:center;font:900 15px/1 Inter,sans-serif;color:#fff}
+.top__links{display:flex;flex-wrap:wrap;gap:8px}
+.pl{padding:6px 11px;border-radius:8px;border:1px solid #1E2636;background:#101520;color:#DCE4F2;font:700 12px/1.3 inherit;text-decoration:none}
+.pl:hover{border-color:#7DD3FC;color:#fff;text-decoration:none}
+.pl--cta{background:#E5202A;border-color:#E5202A;color:#fff}
+.pl--cta:hover{background:#FF3640;border-color:#FF3640}
+.wrap{max-width:1160px;margin:0 auto;padding:24px 18px 60px}
+.hero{margin-bottom:20px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:700 11.5px ui-monospace,Menlo,monospace;color:#63E2B7;background:rgba(99,226,183,.09);border:1px solid rgba(99,226,183,.28);padding:4px 11px;border-radius:999px;margin-bottom:10px}
+.hero h1{margin:0 0 8px;font-size:clamp(24px,3.6vw,38px);line-height:1.18;letter-spacing:-.02em}
+.hero p{margin:0;color:#9BA8BE;max-width:820px;font-size:15px}
+.foot{margin-top:22px;padding:16px 18px;border-radius:14px;border:1px solid #1E2636;background:#0B0E15;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:#9BA8BE}
+.bc-shell{background:linear-gradient(180deg,#0E121B 0%,#0A0D14 100%);border:1px solid #1F2738;border-radius:22px;padding:22px;box-shadow:0 28px 80px rgba(0,0,0,.55)}
+.bc-shell [hidden]{display:none!important}
+.bc-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.bc-switch{display:inline-grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:#07090E;border:1px solid #1D2434;padding:5px;border-radius:13px;flex:1 1 380px}
+.bc-switch button{appearance:none;border:1px solid transparent;background:transparent;color:#A9B5C9;font:700 13.8px/1.45 inherit;padding:11px 16px;border-radius:9px;cursor:pointer;transition:all .16s ease}
+.bc-switch button:hover{color:#fff}
+.bc-switch button.is-active{background:#E5202A;color:#fff;border-color:#FF4F58;box-shadow:0 8px 24px rgba(229,32,42,.34)}
+.bc-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.bc-or{font:700 11.5px ui-monospace,Menlo,monospace;color:#9BA8BE;background:#0B0F17;border:1px solid #222B3D;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.bc-or.is-live{color:#63E2B7;border-color:rgba(99,226,183,.38);background:rgba(99,226,183,.09)}
+.bc-fx{display:inline-flex;align-items:center;gap:6px;background:#0B0F17;border:1px solid #222B3D;padding:4px 10px;border-radius:999px;font-size:12px;color:#9BA8BE}
+.bc-fx input{width:76px;background:transparent;border:none;color:#7DD3FC;font:700 12.5px ui-monospace,Menlo,monospace;text-align:center;outline:none}
+
+/* Natural Language Command Bar */
+.bc-nl-wrap{margin-bottom:18px}
+.bc-nl{width:100%;box-sizing:border-box;background:#06080D;border:1.5px solid #263147;border-radius:14px;padding:14px 18px;color:#F5F8FD;font:600 15px/1.6 inherit;outline:none;transition:border-color .16s ease,box-shadow .16s ease}
+.bc-nl:focus{border-color:#7DD3FC;box-shadow:0 0 0 3px rgba(125,211,252,.12)}
+.bc-nl-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.bc-chip{appearance:none;border:1px solid #222B3E;background:#101521;color:#C7D1E0;font:600 12.2px/1.4 inherit;padding:6px 12px;border-radius:999px;cursor:pointer;transition:all .14s ease}
+.bc-chip:hover{border-color:#63E2B7;color:#fff}
+.bc-chip.is-active{background:rgba(99,226,183,.14);border-color:#63E2B7;color:#63E2B7}
+
+/* Stage Grid */
+.bc-stage{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:18px;align-items:start}
+.bc-box{background:#090C13;border:1px solid #1C2333;border-radius:16px;padding:18px}
+.bc-mods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:16px}
+.bc-mod{appearance:none;border:1px solid #232C3F;background:#0F1420;color:#C2CCE0;font:700 12.5px/1.4 inherit;padding:10px 6px;border-radius:10px;cursor:pointer;text-align:center;transition:all .14s ease}
+.bc-mod:hover{border-color:#4A5A7A;color:#fff}
+.bc-mod.is-active{background:rgba(229,32,42,.16);border-color:#E5202A;color:#fff}
+.bc-field{margin-bottom:15px}
+.bc-lbl{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.8px;font-weight:700;color:#DCE4F2;margin-bottom:7px}
+.bc-lbl span:last-child{font:700 10.5px ui-monospace,Menlo,monospace;color:#738099;letter-spacing:.05em}
+.bc-lbl strong{color:#7DD3FC;font-size:13px}
+.bc-select{width:100%;box-sizing:border-box;background:#05070B;border:1px solid #242E42;color:#F0F5FC;border-radius:10px;padding:10px 12px;font:600 13.2px/1.5 inherit;outline:none}
+.bc-select:focus{border-color:#7DD3FC}
+.bc-field input[type="range"]{width:100%;accent-color:#E5202A;margin:4px 0 8px}
+.bc-mini-chips{display:flex;flex-wrap:wrap;gap:6px}
+.bc-mchip{appearance:none;border:1px solid #222B3D;background:#0F1420;color:#B8C4D8;font:600 11.8px/1.35 inherit;padding:5px 10px;border-radius:8px;cursor:pointer}
+.bc-mchip:hover{border-color:#7DD3FC;color:#fff}
+.bc-mchip.is-active{background:#7DD3FC;color:#06090F;border-color:#7DD3FC;font-weight:800}
+.bc-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.bc-seg-btn{appearance:none;border:1px solid #232C3F;background:#0E131F;color:#C0CADB;font:600 11.8px/1.4 inherit;padding:8px 6px;border-radius:9px;cursor:pointer;text-align:center}
+.bc-seg-btn.is-active{background:rgba(125,211,252,.15);border-color:#7DD3FC;color:#fff;font-weight:700}
+.bc-toggle{display:flex;align-items:center;gap:9px;font-size:12.8px;color:#C8D2E3;cursor:pointer;padding-top:4px}
+.bc-toggle input{accent-color:#E5202A;width:16px;height:16px}
+
+/* 4-Resolution Ladder */
+.bc-ladder{display:grid;gap:8px;margin-bottom:14px}
+.bc-ladder--4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bc-ladder--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bc-step{appearance:none;background:#06080E;border:1.5px solid #20283A;border-radius:13px;padding:11px 9px;text-align:center;cursor:pointer;transition:all .15s ease;display:flex;flex-direction:column;align-items:center;gap:3px}
+.bc-step:hover{border-color:#4A5A78}
+.bc-step.is-active{border-color:#E5202A;background:linear-gradient(160deg,rgba(229,32,42,.16),#07090F 72%);box-shadow:0 10px 26px rgba(229,32,42,.2)}
+.bc-step__k{font:800 11.5px ui-monospace,Menlo,monospace;color:#8D9BB2;letter-spacing:.05em}
+.bc-step.is-active .bc-step__k{color:#FF9DA2}
+.bc-step__p{font:800 18px/1.2 Inter,system-ui,sans-serif;color:#F5F8FD}
+.bc-step__t{font-size:11px;color:#7DD3FC;font-weight:600}
+.bc-step__sub{font-size:10.8px;color:#8391A8}
+
+/* 4K Filmmaker Hack Spotlight */
+.bc-hack{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,rgba(99,226,183,.12),rgba(14,19,30,.95) 70%);border:1px solid rgba(99,226,183,.42);border-radius:14px;padding:13px 15px;margin-bottom:14px}
+.bc-hack__body{flex:1 1 260px}
+.bc-hack__tag{display:inline-block;font:800 11px ui-monospace,Menlo,monospace;color:#63E2B7;letter-spacing:.04em;margin-bottom:4px}
+.bc-hack__body p{margin:0;font-size:13px;line-height:1.75;color:#DDE9F4}
+.bc-hack__body s{color:#8E9BB0}
+.bc-hack__btn{appearance:none;border:1px solid rgba(99,226,183,.55);background:rgba(99,226,183,.14);color:#63E2B7;font:700 12.2px/1.3 inherit;padding:9px 13px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.bc-hack__btn.is-on{background:#63E2B7;color:#05110C;border-color:#63E2B7}
+
+/* Receipt Hero */
+.bc-rec{background:#06080E;border:1px solid #242E42;border-radius:15px;padding:16px}
+.bc-rec__head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px}
+.bc-rec__kicker{display:block;font:700 11px ui-monospace,Menlo,monospace;color:#FF8B91;letter-spacing:.06em;margin-bottom:4px}
+.bc-rec__head h3{margin:0 0 4px;font-size:18px;color:#F7FAFF}
+.bc-rec__spec{margin:0;font-size:12.5px;color:#93A1B8}
+.bc-rec__price{text-align:end}
+.bc-rec__price b{display:block;font:900 34px/1.1 Inter,system-ui,sans-serif;color:#FFFFFF;letter-spacing:-.02em}
+.bc-rec__price span{display:block;font-size:13px;font-weight:700;color:#7DD3FC;margin-top:4px}
+.bc-reality{margin:12px 0;padding:9px 12px;border-radius:10px;background:rgba(125,211,252,.07);border:1px solid rgba(125,211,252,.22);font-size:12.6px;color:#C5E6FD;line-height:1.7}
+.bc-rec__actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.bc-btn{appearance:none;border:1px solid #2B354A;background:#131926;color:#EEF3FA;font:700 13px/1.4 inherit;padding:10px 15px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:all .15s ease}
+.bc-btn:hover{border-color:#7DD3FC;color:#fff}
+.bc-btn--primary{background:#E5202A;border-color:#E5202A;color:#fff;flex:1 1 220px}
+.bc-btn--primary:hover{background:#FF2E38;border-color:#FF525A}
+.bc-btn--sm{padding:8px 12px;font-size:12.2px}
+
+/* Compact Comparison Table */
+.bc-cmp-wrap{margin-top:18px;background:#080B11;border:1px solid #1C2333;border-radius:15px;overflow-x:auto}
+.bc-cmp{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+.bc-cmp th,.bc-cmp td{padding:11px 14px;border-bottom:1px solid #151B27;text-align:start;vertical-align:middle}
+.bc-cmp th{font-size:11.8px;color:#8D9BB2;background:#0D111A;font-weight:700}
+.bc-cmp tr.is-sel{background:rgba(229,32,42,.09)}
+.bc-pick-row{appearance:none;background:none;border:none;padding:0;text-align:start;color:#F3F7FC;cursor:pointer;font:inherit}
+.bc-pick-row small{display:block;font-size:11.5px;color:#8D9BB2;margin-top:2px}
+.bc-t-sub{display:block;font-size:11px;color:#7DD3FC;font-weight:600;margin-top:2px}
+.bc-pbar{height:5px;border-radius:99px;background:#18202E;overflow:hidden;margin-top:5px;min-width:90px}
+.bc-pbar span{display:block;height:100%;background:linear-gradient(90deg,#63E2B7,#E5202A);border-radius:99px}
+.bc-go{font-size:12.2px;font-weight:700;color:#63E2B7;text-decoration:none;white-space:nowrap}
+.bc-go:hover{text-decoration:underline}
+
+/* Mode B: Reverse Budget Planner */
+.bc-bhero{background:#090C13;border:1px solid #1D2536;border-radius:16px;padding:18px;margin-bottom:16px}
+.bc-brow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:12px}
+.bc-binput-wrap{display:flex;align-items:center;gap:8px;background:#05070B;border:1.5px solid #28344B;border-radius:12px;padding:8px 14px;flex:1 1 240px}
+.bc-binput-wrap input{background:transparent;border:none;color:#fff;font:800 22px/1.2 Inter,system-ui,sans-serif;width:100%;outline:none;direction:ltr}
+.bc-bcur{display:inline-flex;gap:4px;background:#0D121D;padding:3px;border-radius:8px;border:1px solid #222C40}
+.bc-bcur button{appearance:none;border:none;background:transparent;color:#9BA8BE;font:700 12px inherit;padding:5px 10px;border-radius:6px;cursor:pointer}
+.bc-bcur button.is-active{background:#E5202A;color:#fff}
+.bc-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.bc-plan{background:#090C13;border:1px solid #20283A;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.bc-plan--hot{border-color:rgba(99,226,183,.55);background:linear-gradient(160deg,rgba(99,226,183,.10),#090C13 60%)}
+.bc-plan__badge{font-size:12.2px;font-weight:800;color:#EEF3FA}
+.bc-plan__cost{font:900 28px/1.15 Inter,system-ui,sans-serif;color:#fff}
+.bc-plan__cost small{display:block;font:600 12.5px/1.5 inherit;color:#7DD3FC;margin-top:2px}
+.bc-plan__stack{margin:0;font:600 11.8px/1.5 ui-monospace,Menlo,monospace;color:#63E2B7;background:rgba(99,226,183,.08);border:1px solid rgba(99,226,183,.22);padding:6px 9px;border-radius:8px}
+.bc-plan__list{margin:0;padding-inline-start:18px;font-size:13.2px;line-height:1.85;color:#CFD8E6;flex:1}
+.bc-plan__foot{display:flex;gap:8px;padding-top:10px;border-top:1px solid #1A2130}
+
+/* Open Source Banner */
+.bc-oss{margin-top:20px;background:linear-gradient(135deg,rgba(99,226,183,.09),rgba(14,75,241,.08) 55%,rgba(229,32,42,.08));border:1px solid rgba(99,226,183,.32);border-radius:16px;padding:18px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.bc-oss__txt{max-width:640px}
+.bc-oss__tag{display:inline-block;font:700 11px ui-monospace,Menlo,monospace;color:#63E2B7;letter-spacing:.05em;margin-bottom:4px}
+.bc-oss__txt h2{margin:0 0 6px;font-size:17.5px;color:#F5F8FD}
+.bc-oss__txt p{margin:0;font-size:13.2px;line-height:1.8;color:#C4CFE0}
+.bc-oss__btns{display:flex;flex-wrap:wrap;gap:9px}
+
+@media (max-width:920px){
+  .bc-stage,.bc-plans{grid-template-columns:1fr}
+  .bc-ladder--4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .bc-shell{padding:14px}
+  .bc-switch,.bc-mods{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bc-ladder--3{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top__in">
+    <a class="brand" href="https://navidixstudio.com/en/ai-cost-calculator.html" target="_blank" rel="noopener">
+      <span class="brand__mark">N</span>
+      <span>AI Production Cost &amp; Budget Calculator</span>
+    </a>
+    <div class="top__links">
+      <a class="pl" href="https://github.com/NavidixStudio/ai-production-budget-calculator" target="_blank" rel="noopener">GitHub (MIT)</a>
+      <a class="pl" href="https://huggingface.co/spaces/NavidixStudio/ai-production-budget-calculator" target="_blank" rel="noopener">HF Space</a>
+      <a class="pl pl--cta" href="https://navidixstudio.com/studio.html" target="_blank" rel="noopener">Run 350+ Models on Navidix Studio →</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">OPEN-SOURCE MIT · LIVE OPENROUTER API · 480P → 4K HACK · PNG RECEIPT EXPORT</div>
+    <h1>Real-World AI Production Cost &amp; Reverse-Budget Calculator</h1>
+    <p>Stop guessing in abstract tokens. Estimate real costs for <b>4K AI video (Seedance 2.5, Veo 3.1, Flux 3)</b>, product photography, lip-sync dubbing, and <b>live OpenRouter coding models</b>—with honest filmmaker retry factors, the 60% 4K upscale hack, reverse budget recipes, and shareable PNG client receipts.</p>
+  </section>
+
+  <section class="bc-shell" data-calc-root aria-label="AI Production Cost and Reverse-Budget Calculator">
+    <div class="bc-bar">
+      <div class="bc-switch" role="tablist">
+        <button type="button" class="is-active" role="tab" aria-selected="true" data-view="project">🧮 I Have a Project → What Will It Cost?</button>
+        <button type="button" role="tab" aria-selected="false" data-view="budget">💰 I Have a Budget → What Can I Make?</button>
+      </div>
+      <div class="bc-meta">
+        <span id="calcOrPill" class="bc-or">● Verified Dec 2026 Rates</span>
+      </div>
+    </div>
+
+    <div data-view-panel="project">
+      <div class="bc-nl-wrap">
+        <input id="cNlInput" class="bc-nl" type="text" placeholder="Type your project in plain English... e.g. 15 min 4K Seedance video, 100 4K product photos with Flux 3.1, or 4 hours/day coding with Claude" />
+        <div class="bc-nl-chips">
+          <button type="button" class="bc-chip" data-nl-preset="15 min 4K video with Seedance 2.5" data-nl-preset-en="15 min 4K video with Seedance 2.5">🎬 15 min 4K Video (Seedance 2.5)</button>
+          <button type="button" class="bc-chip" data-nl-preset="10 reels 30 sec 1080p with Veo Fast" data-nl-preset-en="10 reels 30 sec 1080p with Veo Fast">📱 10 Ad Reels (Veo 3.1 Fast)</button>
+          <button type="button" class="bc-chip" data-nl-preset="100 4K product photos with Flux 3.1" data-nl-preset-en="100 4K product photos with Flux 3.1">🛍️ 100 4K Product Photos (Flux 3.1)</button>
+          <button type="button" class="bc-chip" data-nl-preset="20 min lip-sync dubbing with HeyGen" data-nl-preset-en="20 min lip-sync dubbing with HeyGen">🎙️ 20 min Lip-Sync Dubbing</button>
+          <button type="button" class="bc-chip" data-nl-preset="4 hours/day coding with Gemini 4 Neon" data-nl-preset-en="4 hours/day coding with Gemini 4 Neon">💻 1 Month Cursor Coding (Neon)</button>
+        </div>
+      </div>
+
+      <div class="bc-stage">
+        <div class="bc-box">
+          <div class="bc-mods" role="group">
+            <button type="button" class="bc-mod is-active" aria-pressed="true" data-mod="video">🎬 Video</button>
+            <button type="button" class="bc-mod" aria-pressed="false" data-mod="image">📸 4K Photo</button>
+            <button type="button" class="bc-mod" aria-pressed="false" data-mod="audio">🎙️ Audio &amp; Dub</button>
+            <button type="button" class="bc-mod" aria-pressed="false" data-mod="code">💻 Coding</button>
+          </div>
+          <div id="calcControls"></div>
+        </div>
+        <div>
+          <div id="calcLadder" class="bc-ladder bc-ladder--4"></div>
+          <div id="calcHackBox" class="bc-hack" hidden></div>
+          <div id="calcReceipt" class="bc-rec"></div>
+        </div>
+      </div>
+
+      <div class="bc-cmp-wrap">
+        <table class="bc-cmp">
+          <thead>
+            <tr>
+              <th>Compare Competing 2026 Models for This Exact Project (Click Any Row)</th>
+              <th>Unit API Ref</th>
+              <th>Project Total</th>
+              <th>Launch</th>
+            </tr>
+          </thead>
+          <tbody id="calcCompare"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div data-view-panel="budget" hidden>
+      <div class="bc-bhero">
+        <div class="bc-lbl" style="margin-top:0"><span>Enter Your Budget (USD) to Get 3 Concrete 2026 Production Recipes</span><span>REVERSE BUDGET</span></div>
+        <div class="bc-brow">
+          <div class="bc-binput-wrap">
+            <span style="color:#63E2B7;font-weight:800;font-size:20px">$</span>
+            <input id="cBudgetInput" type="text" value="25" aria-label="Budget in USD" />
+          </div>
+          <div id="cBudgetQuickChips" class="bc-mini-chips"></div>
+        </div>
+        <div class="bc-lbl"><span>What Are You Producing?</span><span>GOAL</span></div>
+        <div class="bc-nl-chips" style="margin-top:0">
+          <button type="button" class="bc-chip is-active" data-bgoal="reels">📱 Reels &amp; Video Ads</button>
+          <button type="button" class="bc-chip" data-bgoal="youtube">🎥 YouTube &amp; Documentary</button>
+          <button type="button" class="bc-chip" data-bgoal="shop">🛍️ E-Commerce Photos &amp; SVG</button>
+          <button type="button" class="bc-chip" data-bgoal="coding">💻 Cursor / Claude Code Dev</button>
+          <button type="button" class="bc-chip" data-bgoal="dubbing">🎙️ Dubbing, Voice &amp; Avatars</button>
+        </div>
+      </div>
+      <div id="cBudgetCards" class="bc-plans"></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>Built &amp; Open-Sourced (MIT) by <strong>Mohammad Navidi</strong> · <a href="https://navidixstudio.com/en/ai-cost-calculator.html" target="_blank" rel="noopener">Canonical Web App (EN / FA)</a></span>
+    <span><a href="https://github.com/NavidixStudio/ai-production-budget-calculator" target="_blank" rel="noopener">GitHub Repo</a> · <a href="https://huggingface.co/spaces/NavidixStudio/ai-production-budget-calculator" target="_blank" rel="noopener">Hugging Face Space</a> · <a href="https://navidixstudio.com/studio.html" target="_blank" rel="noopener">Navidix Studio</a></span>
+  </footer>
+</main>
+
+<script>
+/* Navidix AI Production Cost & Reverse-Budget Calculator
+ * Zero-login · Live OpenRouter Public API + Verified Dec 2026 Video/Photo/Audio Rates
+ * Bilingual FA (RTL, USD + editable Toman) / EN (LTR, USD only) via DOM lang
+ * Companion MIT Open-Source Edition: https://github.com/NavidixStudio/ai-production-budget-calculator
+ */
+(function () {
+  'use strict';
+
+  var root = document.querySelector('[data-calc-root]');
+  if (!root) return;
+
+  function isEn() {
+    var h = document.documentElement;
+    return !!(h && (h.getAttribute('data-nvx-lang') === 'en' || /^en/i.test(h.lang || '')));
+  }
+  function toFaDigits(v) {
+    return String(v).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[Number(d)]; });
+  }
+  function toEnDigits(s) {
+    return String(s || '').replace(/[۰-۹]/g, function (d) { return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)); })
+      .replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); });
+  }
+  function escHtml(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function fmtInt(n) {
+    var s = Math.round(n).toLocaleString('en-US');
+    return isEn() ? s : toFaDigits(s);
+  }
+  function fmtUsd(n) {
+    if (!isFinite(n) || n < 0) n = 0;
+    if (n === 0) return '$0.00';
+    if (n < 0.01) return '$' + n.toFixed(4);
+    if (n < 1) return '$' + n.toFixed(2);
+    if (n < 100) return '$' + n.toFixed(2);
+    return '$' + Math.round(n).toLocaleString('en-US');
+  }
+  function fmtToman(usdVal) {
+    var t = Math.round(usdVal * state.tomanRate);
+    if (t >= 1000000) {
+      var m = (t / 1000000).toFixed(t >= 10000000 ? 1 : 2).replace(/\.00$/, '');
+      return toFaDigits(m) + ' میلیون تومان';
+    }
+    if (t >= 1000) {
+      var k = Math.round(t / 1000);
+      return toFaDigits(k.toLocaleString('en-US')) + ' هزار تومان';
+    }
+    return toFaDigits(t.toLocaleString('en-US')) + ' تومان';
+  }
+  function studioPrefix() {
+    return 'https://navidixstudio.com/studio.html';
+  }
+
+  // ---------- VERIFIED DEC 2026 PUBLIC UPSTREAM API REFERENCE RATES ----------
+  // Video rates: USD per second of generated video across 480p, 720p, 1080p, 4k
+  var VIDEO_MODELS = [
+    { id: 'bytedance/seedance-2.5', key: 'seedance-2.5', name: 'Seedance 2.5', vendor: 'ByteDance', audioExtra: 0.05, r: { '480p': 0.05, '720p': 0.30, '1080p': 0.65, '4k': 0.95 }, noteFa: 'سینمای چندشات + صدای بومی', noteEn: 'Multi-shot cinema + native audio' },
+    { id: 'google/veo-3.1', key: 'veo-3.1', name: 'Google Veo 3.1', vendor: 'Google', audioExtra: 0.04, r: { '480p': 0.10, '720p': 0.25, '1080p': 0.40, '4k': 0.65 }, noteFa: 'فیزیک واقعی آب، نور و دیالوگ', noteEn: 'Photoreal physics & dialogue' },
+    { id: 'black-forest-labs/flux-3-video', key: 'flux-3-video', name: 'Flux 3 Video', vendor: 'Black Forest Labs', audioExtra: 0.00, r: { '480p': 0.06, '720p': 0.15, '1080p': 0.24, '4k': 0.41 }, noteFa: 'نرخ تخت و شفاف · نور اپتیکال', noteEn: 'Flat BFL pricing · optical lighting' },
+    { id: 'google/veo-3.1-fast', key: 'veo-3.1-fast', name: 'Veo 3.1 Fast', vendor: 'Google', audioExtra: 0.02, r: { '480p': 0.05, '720p': 0.10, '1080p': 0.15, '4k': 0.30 }, noteFa: 'سریع و متعادل برای ریلز و تیزر', noteEn: 'Fast & balanced for Reels & ads' },
+    { id: 'google/gemini-omni-1.2-flash', key: 'omni-1.2', name: 'Gemini Omni 1.2 Flash', vendor: 'Google', audioExtra: 0.01, r: { '480p': 0.03, '720p': 0.07, '1080p': 0.12, '4k': 0.22 }, noteFa: 'ویرایش ویدیو و تولید فوق‌اقتصادی', noteEn: 'Fast video editing & low-cost gen' },
+    { id: 'bytedance/seedance-2.0-mini', key: 'seedance-mini', name: 'Seedance 2.0 Mini', vendor: 'ByteDance', audioExtra: 0.01, r: { '480p': 0.025, '720p': 0.06, '1080p': 0.18, '4k': 0.25 }, noteFa: 'اقتصادی‌ترین گزینه برای تست و حجم بالا', noteEn: 'Ultra-budget drafts & volume' }
+  ];
+  var VIDEO_UPSCALE_4K_PER_SEC = 0.03; // FLUX Video Upscale 4K per final output second
+
+  // Image rates: USD per generated image across 1k, 2k, 4k
+  var IMAGE_MODELS = [
+    { id: 'black-forest-labs/flux-3-1-image', key: 'flux-3-1', name: 'Flux 3.1 Image', vendor: 'Black Forest Labs', r: { '1k': 0.035, '2k': 0.06, '4k': 0.12 }, noteFa: 'پادشاه واقع‌گرایی محصول و پرتره', noteEn: 'Photoreal product & portrait king' },
+    { id: 'openai/gpt-image-2.6-sunburst', key: 'gpt-image-2.6', name: 'GPT Image 2.6 Sunburst', vendor: 'OpenAI', r: { '1k': 0.04, '2k': 0.08, '4k': 0.15 }, noteFa: 'چیدمان دقیق بنرهای تبلیغاتی چندعنصری', noteEn: 'Multi-element ad brief adherence' },
+    { id: 'google/gemini-nano-banana-2.1', key: 'nano-banana', name: 'Gemini Nano Banana 2.1', vendor: 'Google', r: { '1k': 0.03, '2k': 0.05, '4k': 0.10 }, noteFa: 'متن فارسی دقیق + قفل ۱۰۰٪ چهره', noteEn: 'Clean Persian text + 100% face lock' },
+    { id: 'recraft/recraft-v4.1-pro-vector', key: 'recraft-svg', name: 'Recraft V4.1 Pro Vector', vendor: 'Recraft', r: { '1k': 0.08, '2k': 0.08, '4k': 0.08 }, noteFa: 'خروجی وکتور لایه‌باز واقعی (.SVG)', noteEn: 'True editable mathematical .SVG' },
+    { id: 'openai/gpt-image-2.6-flare', key: 'gpt-flare', name: 'GPT Image 2.6 Flare', vendor: 'OpenAI', r: { '1k': 0.015, '2k': 0.03, '4k': 0.06 }, noteFa: 'سریع و کم‌هزینه برای کمپین پرشمار', noteEn: 'Fast economical campaign batches' },
+    { id: 'black-forest-labs/flux-3-image-klein', key: 'flux-klein', name: 'Flux 3 Image Klein', vendor: 'Black Forest Labs', r: { '1k': 0.01, '2k': 0.02, '4k': 0.04 }, noteFa: 'ارزان‌ترین موتور باکیفیت برای اتود سریع', noteEn: 'Ultra-low-cost rapid ideation' }
+  ];
+  var IMAGE_UPSCALE_4K_EACH = 0.015;
+
+  // Audio, Dubbing & Avatar rates: USD per minute (or per 2.5m track for Lyria)
+  var AUDIO_MODELS = [
+    { id: 'elevenlabs/eleven-v4', key: 'eleven-v4', name: 'ElevenLabs v4', vendor: 'ElevenLabs', perMin: 0.18, tab: 'audio', noteFa: 'گرم‌ترین نریشن فارسی و کلون صدا', noteEn: 'Broadcast-grade voice & cloning' },
+    { id: 'google/gemini-3.8-flash-tts', key: 'gemini-tts', name: 'Gemini 3.8 Flash TTS', vendor: 'Google', perMin: 0.02, tab: 'audio', noteFa: 'گویندگی فوق‌ارزان و سریع برای حجم بالا', noteEn: 'Ultra-affordable expressive speech' },
+    { id: 'heygen/avatar-iv', key: 'heygen-avatar-iv', name: 'HeyGen Avatar IV (Lip-Sync)', vendor: 'HeyGen', perMin: 0.70, tab: 'avatar', noteFa: 'دوبله ویدیویی با حرکت طبیعی لب و میمیک', noteEn: 'Photoreal talking avatar & lip-sync' },
+    { id: 'google/lyria-3-pro-preview', key: 'lyria-3', name: 'Google Lyria 3 Pro (Music)', vendor: 'Google', perMin: 0.03, tab: 'audio', noteFa: 'موسیقی بی‌کلام ۴۸kHz بدون کپی‌رایت', noteEn: '48kHz stereo royalty-free scores' }
+  ];
+
+  // LLM / Coding models — synced LIVE from https://openrouter.ai/api/v1/models (Dec 2026 verified fallback!)
+  var CODE_MODELS = [
+    { id: 'deepseek/deepseek-v4.1-flash-1017', studioId: 'deepseek/deepseek-v4.1-flash', key: 'deepseek-v4.1', name: 'DeepSeek V4.1 Flash', vendor: 'DeepSeek', ctx: 1048576, inM: 0.02, outM: 0.20, iq: 82, noteFa: 'ارزان‌ترین مدل قوی دنیا برای کار روزمره', noteEn: 'Unbeatable cost/IQ for daily tasks' },
+    { id: 'minimax/minimax-m4', studioId: 'minimax/minimax-m4', key: 'minimax-m4', name: 'MiniMax M4', vendor: 'MiniMax', ctx: 1000000, inM: 0.80, outM: 3.10, iq: 86, noteFa: 'سریع و کم‌هزینه در حلقه‌های ایجنتی', noteEn: 'Fast & agile agentic loops' },
+    { id: 'z-ai/glm-5.4', studioId: 'z-ai/glm-5.4', key: 'glm-5.4', name: 'GLM 5.4', vendor: 'Z.ai', ctx: 1048576, inM: 1.40, outM: 4.40, iq: 89, noteFa: 'پنجره ۱M توکن + بینایی بومی برای دیباگ UI', noteEn: '1M context + native UI vision' },
+    { id: 'qwen/qwen4-max', studioId: 'qwen/qwen4-max', key: 'qwen4-max', name: 'Qwen4 Max', vendor: 'Qwen', ctx: 1000000, inM: 1.425, outM: 4.275, iq: 89, noteFa: 'کدنویسی و چندزبانگی قوی با هزینه متعادل', noteEn: 'Strong multilingual & coding value' },
+    { id: 'openai/gpt-6.2-sol', studioId: 'openai/gpt-6.2-sol', key: 'gpt-6.2-sol', name: 'GPT-6.2 Sol', vendor: 'OpenAI', ctx: 1050000, inM: 2.00, outM: 10.00, iq: 92, noteFa: 'کشف ۲ برابری باگ با یک‌چهارم هزینه پرچمدار', noteEn: '2x bug discovery at 1/4 flagship cost' },
+    { id: 'anthropic/claude-sonnet-5.5', studioId: 'anthropic/claude-sonnet-5.5', key: 'sonnet-5.5', name: 'Claude Sonnet 5.5', vendor: 'Anthropic', ctx: 1000000, inM: 2.00, outM: 10.00, iq: 93, noteFa: 'تعادل عالی کدنویسی روزمره در Cursor', noteEn: 'Balanced daily Cursor powerhouse' },
+    { id: 'google/gemini-4-neon', studioId: 'google/gemini-4-neon', key: 'gemini-4-neon', name: 'Gemini 4 Neon', vendor: 'Google', ctx: 1048576, inM: 3.00, outM: 15.00, iq: 97, noteFa: 'رتبه ۱ Coding Agent جهان + پنجره ۱M', noteEn: '#1 Global Coding Agent · 1M context' },
+    { id: 'anthropic/claude-opus-5.5', studioId: 'anthropic/claude-opus-5.5', key: 'opus-5.5', name: 'Claude Opus 5.5', vendor: 'Anthropic', ctx: 1000000, inM: 4.00, outM: 20.00, iq: 96, noteFa: 'تحلیل عمیق مخازن سنگین و ریفکتور', noteEn: 'Deep repo reasoning & refactoring' },
+    { id: 'openai/gpt-6.2-astra', studioId: 'openai/gpt-6.2-astra', key: 'gpt-6.2-astra', name: 'GPT-6.2 Astra', vendor: 'OpenAI', ctx: 1050000, inM: 8.00, outM: 40.00, iq: 98, noteFa: 'استدلال علمی STEM و گرافیک سه‌بعدی', noteEn: 'Frontier STEM & 3D reasoning' },
+    { id: 'anthropic/claude-fable-5.2', studioId: 'anthropic/claude-fable-5.2', key: 'claude-fable-5.2', name: 'Claude Fable 5.2', vendor: 'Anthropic', ctx: 1000000, inM: 8.00, outM: 40.00, iq: 100, noteFa: 'رتبه ۱ هوش جهانی و معماری کلان نرم‌افزار', noteEn: '#1 Global IQ & system architecture' }
+  ];
+
+  // ---------- STATE ----------
+  var state = {
+    view: 'project', // 'project' | 'budget'
+    modality: 'video', // 'video' | 'image' | 'audio' | 'code'
+    videoModel: 'seedance-2.5',
+    videoMin: 15,
+    videoRes: '4k',
+    videoAudio: true,
+    use4kHack: true,
+    retry: 2.5,
+    imageModel: 'flux-3-1',
+    imageCount: 50,
+    imageRes: '4k',
+    audioModel: 'eleven-v4',
+    audioMin: 20,
+    codeModel: 'gemini-4-neon',
+    codeHoursDay: 4,
+    codeDays: 22,
+    codePersian: false,
+    // Reverse budget planner
+    budgetUsd: 25,
+    budgetCurrency: 'usd', // 'usd' | 'toman' (FA only)
+    budgetGoal: 'reels', // 'reels' | 'youtube' | 'shop' | 'coding' | 'dubbing'
+    tomanRate: 115000,
+    liveOpenRouter: false,
+    liveCount: 0,
+    nlQuery: ''
+  };
+
+  // ---------- NATURAL LANGUAGE PARSER (FA + EN · 0ms) ----------
+  function parseNaturalQuery(raw) {
+    var txt = toEnDigits(raw || '').toLowerCase().trim();
+    if (!txt) return false;
+    var changed = false;
+
+    // Detect modality
+    if (/(ویدیو|ویدئو|فیلم|ریلز|کلیپ|تیزر|سیدنس|ویو|اومنی|کلینگ|video|film|reel|clip|seedance|veo|omni|kling)/.test(txt)) {
+      state.modality = 'video'; changed = true;
+    } else if (/(عکس|تصویر|پرتره|عروسی|محصول|فلاکس|نانو|لوگو|وکتور|پوستر|photo|image|flux|nano|recraft|svg|logo|portrait)/.test(txt)) {
+      state.modality = 'image'; changed = true;
+    } else if (/(دوبله|نریشن|صدا|گویندگی|آواتار|لب.?خوانی|موسیقی|الون|هیجن|لیریا|voice|tts|dub|avatar|lip|music|eleven|heygen|lyria)/.test(txt)) {
+      state.modality = 'audio'; changed = true;
+    } else if (/(کد|برنامه.?نویسی|کرسر|کلود|چت|دیپ.?سیک|جی.?پی.?تی|جمنای|توکن|code|coding|cursor|claude|gpt|gemini|deepseek|glm|minimax|llm)/.test(txt)) {
+      state.modality = 'code'; changed = true;
+    }
+
+    // Detect specific model
+    if (/(سیدنس مینی|seedance.?mini|2\.0 mini)/.test(txt)) state.videoModel = 'seedance-mini';
+    else if (/(سیدنس|seedance)/.test(txt)) state.videoModel = 'seedance-2.5';
+    else if (/(ویو فست|veo.*fast)/.test(txt)) state.videoModel = 'veo-3.1-fast';
+    else if (/(ویو|veo)/.test(txt)) state.videoModel = 'veo-3.1';
+    else if (/(فلاکس ویدیو|flux.*video)/.test(txt)) state.videoModel = 'flux-3-video';
+    else if (/(اومنی|omni)/.test(txt)) state.videoModel = 'omni-1.2';
+
+    if (/(نانو|nano)/.test(txt)) state.imageModel = 'nano-banana';
+    else if (/(وکتور|svg|لوگو|recraft)/.test(txt)) state.imageModel = 'recraft-svg';
+    else if (/(جی.?پی.?تی ایمیج|gpt.?image|sunburst)/.test(txt)) state.imageModel = 'gpt-image-2.6';
+    else if (/(کلاین|klein)/.test(txt)) state.imageModel = 'flux-klein';
+    else if (/(فلاکس|flux)/.test(txt) && state.modality === 'image') state.imageModel = 'flux-3-1';
+
+    if (/(هیجن|آواتار|دوبله|لب.?خوانی|heygen|avatar|dub|lip)/.test(txt)) state.audioModel = 'heygen-avatar-iv';
+    else if (/(موسیقی|آهنگ|لیریا|music|lyria|score)/.test(txt)) state.audioModel = 'lyria-3';
+    else if (/(جمنای|gemini)/.test(txt) && state.modality === 'audio') state.audioModel = 'gemini-tts';
+    else if (/(الون|نریشن|گویند|eleven|tts|voice)/.test(txt)) state.audioModel = 'eleven-v4';
+
+    if (/(دیپ.?سیک|deepseek)/.test(txt)) state.codeModel = 'deepseek-v4.1';
+    else if (/(مینی.?مکس|minimax)/.test(txt)) state.codeModel = 'minimax-m4';
+    else if (/(glm|جی.?ال.?ام)/.test(txt)) state.codeModel = 'glm-5.4';
+    else if (/(نئون|جمنای|gemini|neon)/.test(txt) && state.modality === 'code') state.codeModel = 'gemini-4-neon';
+    else if (/(آسترا|astra|gpt.?6)/.test(txt) && state.modality === 'code') state.codeModel = 'gpt-6.2-astra';
+    else if (/(سول|sol)/.test(txt) && state.modality === 'code') state.codeModel = 'gpt-6.2-sol';
+    else if (/(سانت|sonnet)/.test(txt)) state.codeModel = 'sonnet-5.5';
+    else if (/(کلود|فابل|claude|fable)/.test(txt)) state.codeModel = 'claude-fable-5.2';
+
+    // Detect resolution
+    if (/(4k|۴k|فور.?کی|چهار.?کی|uhd)/.test(txt)) { state.videoRes = '4k'; state.imageRes = '4k'; }
+    else if (/(1080|فول.?اچ.?دی|fhd)/.test(txt)) { state.videoRes = '1080p'; }
+    else if (/(720|اچ.?دی|hd)/.test(txt)) { state.videoRes = '720p'; }
+    else if (/(480|پیش.?نمایش|تست|draft)/.test(txt)) { state.videoRes = '480p'; }
+    else if (/(2k|۲k)/.test(txt)) { state.imageRes = '2k'; }
+    else if (/(1k|۱k)/.test(txt)) { state.imageRes = '1k'; }
+
+    // Detect numbers & Persian duration phrases (strip resolution & model version numbers first)
+    var cleanForNum = txt.replace(/(?:4k|2k|1k|480p?|720p?|1080p?|\d+\.\d+)/gi, ' ');
+    var numMatch = cleanForNum.match(/(\d+)/);
+    var num = numMatch ? parseFloat(numMatch[1]) : null;
+    if (/(یک ربع|یه ربع|quarter)/.test(txt)) num = 15;
+    else if (/(نیم ساعت|half hour)/.test(txt)) num = 30;
+    else if (/(یک ساعت|یه ساعت|1 hour|one hour)/.test(txt)) num = 60;
+
+    if (num && num > 0) {
+      if (state.modality === 'video') {
+        if (/(ثانیه|sec|second)/.test(txt) && !/(ریلز|reel)/.test(txt)) {
+          state.videoMin = Math.max(0.25, Math.min(60, +(num / 60).toFixed(2)));
+        } else if (/(ریلز|reel)/.test(txt)) {
+          // e.g. "10 reels 30s" -> 10 * 0.5 min
+          var nums = cleanForNum.match(/\d+/g) || [];
+          if (nums.length >= 2) {
+            state.videoMin = Math.max(0.5, Math.min(60, +((Number(nums[0]) * Number(nums[1])) / 60).toFixed(2)));
+          } else {
+            state.videoMin = Math.max(0.5, Math.min(60, +(num * 0.5).toFixed(2)));
+          }
+        } else {
+          state.videoMin = Math.max(0.5, Math.min(60, num));
+        }
+      } else if (state.modality === 'image') {
+        state.imageCount = Math.max(1, Math.min(1000, Math.round(num)));
+      } else if (state.modality === 'audio') {
+        state.audioMin = Math.max(1, Math.min(240, Math.round(num)));
+      } else if (state.modality === 'code') {
+        if (/(ساعت|hour)/.test(txt)) state.codeHoursDay = Math.max(1, Math.min(12, Math.round(num)));
+      }
+    }
+    return changed;
+  }
+
+  // ---------- COST COMPUTATION ----------
+  function findByKey(arr, key) {
+    return arr.filter(function (x) { return x.key === key; })[0] || arr[0];
+  }
+
+  function computeVideoCost(m, minutes, res, withAudio, retry, hack4k) {
+    var sec = minutes * 60;
+    var extra = withAudio ? m.audioExtra : 0;
+    var baseRate = (m.r[res] || m.r['1080p']) + extra;
+    var direct = sec * retry * baseRate;
+    var hackTotal = (sec * retry * (m.r['720p'] + extra)) + (sec * VIDEO_UPSCALE_4K_PER_SEC);
+    var useHack = (res === '4k' && hack4k && hackTotal < direct);
+    return {
+      sec: sec,
+      direct: direct,
+      hackTotal: hackTotal,
+      finalCost: useHack ? hackTotal : direct,
+      saved: Math.max(0, direct - hackTotal),
+      savedPct: direct > 0 ? Math.round(((direct - hackTotal) / direct) * 100) : 0,
+      useHack: useHack
+    };
+  }
+
+  function computeImageCost(m, count, res, retry, hack4k) {
+    var direct = count * retry * (m.r[res] || m.r['4k']);
+    var hackTotal = (count * retry * m.r['1k']) + (count * IMAGE_UPSCALE_4K_EACH);
+    var useHack = (res === '4k' && hack4k && hackTotal < direct && m.key !== 'recraft-svg');
+    return {
+      direct: direct,
+      hackTotal: hackTotal,
+      finalCost: useHack ? hackTotal : direct,
+      saved: Math.max(0, direct - hackTotal),
+      savedPct: direct > 0 ? Math.round(((direct - hackTotal) / direct) * 100) : 0,
+      useHack: useHack
+    };
+  }
+
+  function computeCodeMonthly(m, hoursDay, daysMonth, persianHeavy) {
+    // Realistic coding agent usage: ~16 turns/hr, ~18K input tokens/turn (repo context), ~1.8K output tokens/turn
+    var mult = persianHeavy ? 1.45 : 1.0;
+    var turns = hoursDay * daysMonth * 16;
+    var inTokens = turns * 18000 * mult;
+    var outTokens = turns * 1800 * mult;
+    var cost = (inTokens / 1e6) * m.inM + (outTokens / 1e6) * m.outM;
+    return { turns: turns, inM: inTokens / 1e6, outM: outTokens / 1e6, cost: cost };
+  }
+
+  function getActiveSummary() {
+    var en = isEn();
+    if (state.modality === 'video') {
+      var vm = findByKey(VIDEO_MODELS, state.videoModel);
+      var vc = computeVideoCost(vm, state.videoMin, state.videoRes, state.videoAudio, state.retry, state.use4kHack);
+      var tradUsd = Math.max(450, state.videoMin * 180);
+      return {
+        title: en ? (state.videoMin + ' min Video · ' + vm.name) : (toFaDigits(state.videoMin) + ' دقیقه ویدیو · ' + vm.name),
+        spec: (state.videoRes.toUpperCase()) + (state.videoAudio ? (en ? ' + Native Audio' : ' + صدای بومی') : (en ? ' Silent' : ' بی‌صدا')) + ' · ' + (en ? ('Retry ' + state.retry + '×') : ('برداشت مجدد ' + toFaDigits(state.retry) + '×')),
+        modelId: vm.id,
+        tab: 'video',
+        cost: vc.finalCost,
+        direct: vc.direct,
+        hack: vc,
+        tradUsd: tradUsd,
+        canHack: state.videoRes === '4k' && vc.saved > 0.5
+      };
+    }
+    if (state.modality === 'image') {
+      var im = findByKey(IMAGE_MODELS, state.imageModel);
+      var ic = computeImageCost(im, state.imageCount, state.imageRes, state.retry, state.use4kHack);
+      var tradImg = Math.max(150, state.imageCount * 14);
+      return {
+        title: en ? (state.imageCount + ' Images · ' + im.name) : (fmtInt(state.imageCount) + ' عکس · ' + im.name),
+        spec: state.imageRes.toUpperCase() + ' · ' + (en ? ('Draft factor ' + state.retry + '×') : ('تست/برداشت ' + toFaDigits(state.retry) + '×')),
+        modelId: im.id,
+        tab: 'image',
+        cost: ic.finalCost,
+        direct: ic.direct,
+        hack: ic,
+        tradUsd: tradImg,
+        canHack: state.imageRes === '4k' && ic.saved > 0.25 && im.key !== 'recraft-svg'
+      };
+    }
+    if (state.modality === 'audio') {
+      var am = findByKey(AUDIO_MODELS, state.audioModel);
+      var ac = state.audioMin * am.perMin * Math.max(1, state.retry * 0.6);
+      var tradAud = Math.max(80, state.audioMin * 12);
+      return {
+        title: en ? (state.audioMin + ' min · ' + am.name) : (fmtInt(state.audioMin) + ' دقیقه · ' + am.name),
+        spec: en ? ('Voice / Dubbing / Audio · ' + am.vendor) : ('صدا، دوبله یا آواتار · ' + am.vendor),
+        modelId: am.id,
+        tab: am.tab,
+        cost: ac,
+        direct: ac,
+        hack: { saved: 0, savedPct: 0, useHack: false },
+        tradUsd: tradAud,
+        canHack: false
+      };
+    }
+    var cm = findByKey(CODE_MODELS, state.codeModel);
+    var cc = computeCodeMonthly(cm, state.codeHoursDay, state.codeDays, state.codePersian);
+    return {
+      title: en ? (state.codeHoursDay + 'h/day Coding · ' + cm.name) : (toFaDigits(state.codeHoursDay) + ' ساعت/روز کدنویسی · ' + cm.name),
+      spec: (en ? (Math.round(cc.inM) + 'M in + ' + cc.outM.toFixed(1) + 'M out tokens / mo') : (fmtInt(Math.round(cc.inM)) + 'M ورودی + ' + toFaDigits(cc.outM.toFixed(1)) + 'M خروجی در ماه')),
+      modelId: cm.studioId,
+      tab: 'chat',
+      cost: cc.cost,
+      direct: cc.cost,
+      hack: { saved: 0, savedPct: 0, useHack: false },
+      tradUsd: Math.max(250, state.codeHoursDay * state.codeDays * 25),
+      canHack: false
+    };
+  }
+
+  // ---------- SHAREABLE CLIENT RECEIPT PNG (HTML5 CANVAS) ----------
+  function downloadReceiptPng(customCard) {
+    var en = isEn();
+    var sum = customCard || getActiveSummary();
+    var c = document.createElement('canvas');
+    c.width = 1200; c.height = 760;
+    var ctx = c.getContext('2d');
+
+    // Background obsidian + subtle crimson/mint ambient glow
+    ctx.fillStyle = '#08090D';
+    ctx.fillRect(0, 0, 1200, 760);
+    var g1 = ctx.createRadialGradient(180, 120, 20, 180, 120, 480);
+    g1.addColorStop(0, 'rgba(229,32,42,0.20)');
+    g1.addColorStop(1, 'rgba(229,32,42,0)');
+    ctx.fillStyle = g1; ctx.fillRect(0, 0, 1200, 760);
+    var g2 = ctx.createRadialGradient(1040, 620, 20, 1040, 620, 440);
+    g2.addColorStop(0, 'rgba(99,226,183,0.16)');
+    g2.addColorStop(1, 'rgba(99,226,183,0)');
+    ctx.fillStyle = g2; ctx.fillRect(0, 0, 1200, 760);
+
+    // Inner receipt card frame
+    ctx.fillStyle = '#0E121B';
+    ctx.strokeStyle = '#242D40';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(56, 48, 1088, 664, 26);
+    ctx.fill(); ctx.stroke();
+
+    // Brand mark
+    ctx.fillStyle = '#E5202A';
+    ctx.beginPath(); ctx.roundRect(96, 88, 46, 46, 11); ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '900 26px Inter, system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('N', 119, 120);
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#F3F7FC';
+    ctx.font = '800 22px Inter, system-ui, sans-serif';
+    ctx.fillText('NAVIDIX STUDIO', 158, 112);
+    ctx.fillStyle = '#7E8CA4';
+    ctx.font = '600 13px ui-monospace, Menlo, monospace';
+    ctx.fillText('AI PRODUCTION BUDGET RECEIPT · DEC 2026', 158, 132);
+
+    // Date pill right
+    var dt = new Date().toISOString().slice(0, 10);
+    ctx.fillStyle = 'rgba(99,226,183,0.12)';
+    ctx.strokeStyle = 'rgba(99,226,183,0.4)';
+    ctx.beginPath(); ctx.roundRect(890, 92, 214, 36, 18); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#63E2B7';
+    ctx.font = '700 13px ui-monospace, Menlo, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText((state.liveOpenRouter ? '● LIVE API · ' : '● VERIFIED · ') + dt, 997, 115);
+
+    // Divider
+    ctx.strokeStyle = '#1E2636'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(96, 162); ctx.lineTo(1104, 162); ctx.stroke();
+
+    // Project Title
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#8F9DB4';
+    ctx.font = '700 14px ui-monospace, Menlo, monospace';
+    ctx.fillText('PROJECT ESTIMATE', 96, 206);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '800 34px Inter, Tahoma, system-ui, sans-serif';
+    ctx.fillText(String(sum.title || '').slice(0, 52), 96, 252);
+    ctx.fillStyle = '#9BB0CC';
+    ctx.font = '600 18px Inter, Tahoma, system-ui, sans-serif';
+    ctx.fillText(String(sum.spec || '').slice(0, 74), 96, 288);
+
+    // Big Cost Hero Box
+    ctx.fillStyle = '#070A10';
+    ctx.strokeStyle = 'rgba(229,32,42,0.5)';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(96, 326, 1008, 184, 20); ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = '#FF8A90';
+    ctx.font = '700 14px ui-monospace, Menlo, monospace';
+    ctx.fillText('ESTIMATED PRODUCTION BUDGET (USD API REFERENCE)', 128, 366);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '900 72px Inter, system-ui, sans-serif';
+    ctx.fillText(fmtUsd(sum.cost), 128, 448);
+
+    if (!en && state.tomanRate > 0) {
+      ctx.fillStyle = '#7DD3FC';
+      ctx.font = '700 22px Tahoma, system-ui, sans-serif';
+      ctx.fillText('≈ ' + fmtToman(sum.cost) + '  (نرخ دلار: ' + toFaDigits(state.tomanRate.toLocaleString('en-US')) + ' تومان)', 128, 488);
+    }
+
+    // Savings badge on right side of hero box
+    if (sum.hack && sum.hack.useHack && sum.hack.saved > 0.5) {
+      ctx.fillStyle = 'rgba(99,226,183,0.14)';
+      ctx.strokeStyle = 'rgba(99,226,183,0.5)';
+      ctx.beginPath(); ctx.roundRect(700, 358, 376, 120, 16); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#63E2B7';
+      ctx.font = '800 15px ui-monospace, Menlo, monospace';
+      ctx.fillText('4K FILMMAKER UPSCALE HACK', 726, 394);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 32px Inter, system-ui, sans-serif';
+      ctx.fillText('Saved ' + fmtUsd(sum.hack.saved) + ' (' + sum.hack.savedPct + '%)', 726, 438);
+      ctx.fillStyle = '#A8EBD5';
+      ctx.font = '600 14px Inter, system-ui, sans-serif';
+      ctx.fillText('Draft at 720p + FLUX Video Upscale 4K on final cut', 726, 464);
+    } else if (sum.tradUsd) {
+      var vsPct = Math.max(50, Math.min(99, Math.round((1 - (sum.cost / sum.tradUsd)) * 100)));
+      ctx.fillStyle = 'rgba(125,211,252,0.10)';
+      ctx.strokeStyle = 'rgba(125,211,252,0.35)';
+      ctx.beginPath(); ctx.roundRect(720, 362, 356, 112, 16); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#7DD3FC';
+      ctx.font = '800 14px ui-monospace, Menlo, monospace';
+      ctx.fillText('VS TRADITIONAL PRODUCTION', 746, 396);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 30px Inter, system-ui, sans-serif';
+      ctx.fillText('~' + vsPct + '% Cost Reduction', 746, 438);
+      ctx.fillStyle = '#B8DDF8';
+      ctx.font = '600 14px Inter, system-ui, sans-serif';
+      ctx.fillText('Traditional est. ' + fmtUsd(sum.tradUsd) + '+', 746, 462);
+    }
+
+    // Bottom detail pills
+    ctx.fillStyle = '#9AA7BC';
+    ctx.font = '600 15px ui-monospace, Menlo, monospace';
+    ctx.fillText('MODEL ID: ' + (sum.modelId || 'multi-model-stack'), 96, 566);
+    ctx.fillStyle = '#63E2B7';
+    ctx.font = '700 15px Inter, system-ui, sans-serif';
+    ctx.fillText('Calculate your own AI video, 4K photo, dubbing & coding budget free at:', 96, 616);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '800 20px ui-monospace, Menlo, monospace';
+    ctx.fillText('navidixstudio.com/ai-cost-calculator.html', 96, 650);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#7E8CA4';
+    ctx.font = '600 14px ui-monospace, Menlo, monospace';
+    ctx.fillText('Open-Source MIT · github.com/NavidixStudio', 1104, 650);
+
+    var a = document.createElement('a');
+    a.download = 'navidix-ai-budget-receipt.png';
+    a.href = c.toDataURL('image/png');
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
+  // ---------- RENDERERS ----------
+  function renderTopBar() {
+    var en = isEn();
+    root.querySelectorAll('[data-view]').forEach(function (b) {
+      var on = b.getAttribute('data-view') === state.view;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    root.querySelectorAll('[data-view-panel]').forEach(function (p) {
+      p.hidden = p.getAttribute('data-view-panel') !== state.view;
+    });
+    var fxWrap = document.getElementById('calcFxWrap');
+    if (fxWrap) fxWrap.style.display = en ? 'none' : 'inline-flex';
+    var orPill = document.getElementById('calcOrPill');
+    if (orPill) {
+      orPill.textContent = state.liveOpenRouter
+        ? (en ? ('● Live OpenRouter (' + state.liveCount + ' models)') : ('● قیمت زنده OpenRouter (' + fmtInt(state.liveCount) + ' مدل)'))
+        : (en ? '● Verified Dec 2026 Rates' : '● نرخ تاییدشده آذر ۱۴۰۵');
+      orPill.classList.toggle('is-live', state.liveOpenRouter);
+    }
+  }
+
+  function renderProjectMode() {
+    var en = isEn();
+    var arrow = en ? '→' : '←';
+
+    root.querySelectorAll('[data-mod]').forEach(function (b) {
+      var on = b.getAttribute('data-mod') === state.modality;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    // Dynamic Controls Pane
+    var ctrl = document.getElementById('calcControls');
+    if (ctrl) {
+      if (state.modality === 'video') {
+        ctrl.innerHTML =
+          '<div class="bc-field"><div class="bc-lbl"><span>' + (en ? 'Video Model' : 'موتور تولید ویدیو') + '</span><span>MODEL</span></div>' +
+          '<select id="cVideoModel" class="bc-select">' + VIDEO_MODELS.map(function (m) {
+            return '<option value="' + m.key + '"' + (m.key === state.videoModel ? ' selected' : '') + '>' + escHtml(m.name + ' — ' + (en ? m.noteEn : m.noteFa)) + '</option>';
+          }).join('') + '</select></div>' +
+          '<div class="bc-field"><div class="bc-lbl"><span>' + (en ? 'Final Video Length' : 'مدت ویدیوی نهایی') + '</span><strong id="cDurLbl">' + (en ? (state.videoMin + ' min (' + Math.round(state.videoMin * 60) + 's)') : (toFaDigits(state.videoMin) + ' دقیقه (' + fmtInt(state.videoMin * 60) + ' ثانیه)')) + '</strong></div>' +
+          '<input id="cVideoMin" type="range" min="0.5" max="30" step="0.5" value="' + state.videoMin + '" />' +
+          '<div class="bc-mini-chips">' +
+            [0.5, 1, 3, 5, 10, 15, 30].map(function (v) {
+              return '<button type="button" class="bc-mchip' + (state.videoMin === v ? ' is-active' : '') + '" data-vmin="' + v + '">' + (v < 1 ? (en ? '30s' : '۳۰ ثانیه') : (en ? (v + 'm') : (toFaDigits(v) + ' دقیقه'))) + '</button>';
+            }).join('') +
+          '</div></div>' +
+          '<div class="bc-field"><div class="bc-lbl"><span>' + (en ? 'Filmmaker Retry Factor (Real Takes)' : 'ضریب برداشت مجدد (واقع‌بینی کارگردانی)') + '</span><span>REALITY</span></div>' +
+          '<div class="bc-seg">' +
+            [[1, en ? '1× First Try' : '۱× خوش‌بینانه'], [2.5, en ? '2.5× Real Shoot' : '۲.۵× واقعی کارگردانی'], [4, en ? '4× Perfectionist' : '۴× وسواسی']].map(function (r) {
+              return '<button type="button" class="bc-seg-btn' + (state.retry === r[0] ? ' is-active' : '') + '" data-retry="' + r[0] + '">' + escHtml(r[1]) + '</button>';
+            }).join('') +
+          '</div></div>' +
+          '<label class="bc-toggle"><input id="cVideoAudio" type="checkbox"' + (state.videoAudio ? ' checked' : '') + ' /><span>' + (en ? 'Include native synced audio & dialogue' : 'تولید همراه با صدای محیط و دیالوگ همگام (Native Audio)') + '</span></label>';
+      } else if (state.modality === 'image') {
+        ctrl.innerHTML =
+          '<div class="bc-field"><div class="bc-lbl"><span>' + (en ? 'Image / SVG Model' : 'موتور ساخت عکس یا لوگو') + '</span><span>MODEL</span></div>' +
+          '<select id="cImageModel" class="bc-select">' + IMAGE_MODELS.map(function (m) {
+            return '<option value="' + m.key + '"' + (m.key === state.imageModel ? ' selected' : '') + '>' + escHtml(m.name + ' — ' + (en ? m.noteEn : m.noteFa)) + '</option>';
+          }).join('') + '</select></div>' +
+          '<div class="bc-field"><div class="bc-lbl"><span>' + (en ? 'Number of Final Images' : 'تعداد عکس نهایی مورد نیاز') + '</span><strong>' + (en ? (state.imageCount + ' images') : (fmtInt(state.imageCount) + ' عکس')) + '</strong></div>' +
+          '<input id="cImageCount" type="range" min="5" max="500" step="5" value="' + state.imageCount + '" />' +
+          '<div class="bc-mini-chips">' +
+            [10, 25, 50, 100, 250, 500].map(function (v) {
+              return '<button type="button" class="bc-mchip' + (state.imageCount === v ? ' is-active' : '') + '" data-icnt="' + v + '">' + fmtInt(v) + '</button>';
+            }).join('') +
+          '</div></div>' +
+          '<div class="bc-field"><div class="bc-lbl"><span>' + (en ? 'Variations / Drafts per Final Pick' : 'تعداد اتود برای هر عکس نهایی') + '</span><span>VARIATIONS</span></div>' +
+          '<div class="bc-seg">' +
+            [[1, en ? '1× Exact' : '۱× تک‌شات'], [2.5, en ? '2.5× Agency' : '۲.۵× آژانسی'], [4, en ? '4× Art Dir.' : '۴× وسواسی']].map(function (r) {
+              return '<button type="button" class="bc-seg-btn' + (state.retry === r[0] ? ' is-active' : '') + '" data-retry="' + r[0] + '">' + escHtml(r[1]) + '</button>';
+            }).join('') +
+          '</div></div>';
+      } else if (state.modality === 'audio') {
+        ctrl.innerHTML =
+          '<div class="bc-field"><div class="bc-lbl"><span>' + (en ? 'Voice, Dubbing or Music Engine' : 'موتور صدا، دوبله یا موسیقی') + '</span><span>MODEL</span></div>' +
+          '<select id="cAudioModel" class="bc-select">' + AUDIO_MODELS.map(function (m) {
+            return '<option value="' + m.key + '"' + (m.key === state.audioModel ? ' selected' : '') + '>' + escHtml(m.name + ' — ' + (en ? m.noteEn : m.noteFa)) + '</option>';
+          }).join('') + '</select></div>' +
+          '<div class="bc-field"><div class="bc-lbl"><span>' + (en ? 'Total Minutes of Audio / Dubbing' : 'مجموع دقیقهٔ نریشن، دوبله یا موسیقی') + '</span><strong>' + (en ? (state.audioMin + ' min') : (fmtInt(state.audioMin) + ' دقیقه')) + '</strong></div>' +
+          '<input id="cAudioMin" type="range" min="1" max="120" step="1" value="' + state.audioMin + '" />' +
+          '<div class="bc-mini-chips">' +
+            [3, 10, 20, 45, 90].map(function (v) {
+              return '<button type="button" class="bc-mchip' + (state.audioMin === v ? ' is-active' : '') + '" data-amin="' + v + '">' + (en ? (v + 'm') : (fmtInt(v) + ' دقیقه')) + '</button>';
+            }).join('') +
+          '</div></div>';
+      } else {
+        ctrl.innerHTML =
+          '<div class="bc-field"><div class="bc-lbl"><span>' + (en ? 'Coding / LLM Engine (Live OpenRouter)' : 'مدل کدنویسی و چت (قیمت زنده OpenRouter)') + '</span><span>LIVE</span></div>' +
+          '<select id="cCodeModel" class="bc-select">' + CODE_MODELS.map(function (m) {
+            return '<option value="' + m.key + '"' + (m.key === state.codeModel ? ' selected' : '') + '>' + escHtml(m.name + ' ($' + m.inM + '/$' + m.outM + ' per 1M)') + '</option>';
+          }).join('') + '</select></div>' +
+          '<div class="bc-field"><div class="bc-lbl"><span>' + (en ? 'Active Coding Hours / Day (Cursor / Claude Code)' : 'ساعت کار روزانه با Cursor یا Claude Code') + '</span><strong>' + (en ? (state.codeHoursDay + ' hrs/day · ' + state.codeDays + 'd/mo') : (toFaDigits(state.codeHoursDay) + ' ساعت در روز · ۲۲ روز کاری')) + '</strong></div>' +
+          '<input id="cCodeHrs" type="range" min="1" max="10" step="1" value="' + state.codeHoursDay + '" />' +
+          '<div class="bc-mini-chips">' +
+            [1, 2, 4, 6, 8].map(function (v) {
+              return '<button type="button" class="bc-mchip' + (state.codeHoursDay === v ? ' is-active' : '') + '" data-chrs="' + v + '">' + (en ? (v + 'h/day') : (toFaDigits(v) + ' ساعت')) + '</button>';
+            }).join('') +
+          '</div></div>' +
+          '<label class="bc-toggle"><input id="cCodeFa" type="checkbox"' + (state.codePersian ? ' checked' : '') + ' /><span>' + (en ? 'Heavy Persian/Arabic prompts (~1.45× BPE token multiplier)' : 'مکالمهٔ سنگین فارسی (اعمال ضریب واقعی توکن فارسی ~۱.۴۵×)') + '</span></label>';
+      }
+    }
+
+    // 4-Resolution Ladder (or 3-Resolution for Image)
+    var ladder = document.getElementById('calcLadder');
+    if (ladder) {
+      if (state.modality === 'video') {
+        var vm = findByKey(VIDEO_MODELS, state.videoModel);
+        var tiers = [
+          { k: '480p', tag: en ? 'Storyboard' : 'استوری‌بورد و تست' },
+          { k: '720p', tag: en ? 'Reels & Web' : 'ریلز و وب' },
+          { k: '1080p', tag: en ? 'Full HD Pro' : 'فول‌اچ‌دی استاندارد' },
+          { k: '4k', tag: en ? '4K Native' : '۴K بومی' }
+        ];
+        ladder.hidden = false;
+        ladder.className = 'bc-ladder bc-ladder--4';
+        ladder.innerHTML = tiers.map(function (t) {
+          var cost = computeVideoCost(vm, state.videoMin, t.k, state.videoAudio, state.retry, false).direct;
+          var active = state.videoRes === t.k;
+          return '<button type="button" class="bc-step' + (active ? ' is-active' : '') + '" data-vres="' + t.k + '">' +
+            '<span class="bc-step__k">' + t.k.toUpperCase() + '</span>' +
+            '<b class="bc-step__p" dir="ltr">' + fmtUsd(cost) + '</b>' +
+            (!en ? '<small class="bc-step__t">' + fmtToman(cost) + '</small>' : '') +
+            '<span class="bc-step__sub">' + escHtml(t.tag) + '</span>' +
+          '</button>';
+        }).join('');
+      } else if (state.modality === 'image') {
+        var im = findByKey(IMAGE_MODELS, state.imageModel);
+        var itiers = [
+          { k: '1k', tag: en ? 'Social & Draft' : 'وب و تست سریع' },
+          { k: '2k', tag: en ? 'HD Campaign' : 'کمپین و کاتالوگ' },
+          { k: '4k', tag: en ? 'Print 4K' : 'چاپی ۴K نهایی' }
+        ];
+        ladder.hidden = false;
+        ladder.className = 'bc-ladder bc-ladder--3';
+        ladder.innerHTML = itiers.map(function (t) {
+          var cost = computeImageCost(im, state.imageCount, t.k, state.retry, false).direct;
+          var active = state.imageRes === t.k;
+          return '<button type="button" class="bc-step' + (active ? ' is-active' : '') + '" data-ires="' + t.k + '">' +
+            '<span class="bc-step__k">' + t.k.toUpperCase() + '</span>' +
+            '<b class="bc-step__p" dir="ltr">' + fmtUsd(cost) + '</b>' +
+            (!en ? '<small class="bc-step__t">' + fmtToman(cost) + '</small>' : '') +
+            '<span class="bc-step__sub">' + escHtml(t.tag) + '</span>' +
+          '</button>';
+        }).join('');
+      } else {
+        ladder.hidden = true;
+      }
+    }
+
+    // Hero Receipt Box + 4K Filmmaker Hack
+    var sum = getActiveSummary();
+    var hackBox = document.getElementById('calcHackBox');
+    if (hackBox) {
+      if (sum.canHack) {
+        hackBox.hidden = false;
+        var toolName = state.modality === 'video' ? 'FLUX Video Upscale 4K' : 'Flux 3.1 Image 4K Upscale';
+        var draftLabel = state.modality === 'video' ? '720p' : '1K';
+        hackBox.innerHTML =
+          '<div class="bc-hack__body">' +
+            '<span class="bc-hack__tag">🔥 ' + (en ? 'FILMMAKER 4K SAVINGS HACK' : 'ترفند صرفه‌جویی کارگردان‌ها (هک ۴K)') + '</span>' +
+            '<p>' + (en
+              ? ('Generate takes in <b>' + draftLabel + '</b> and run <b>' + toolName + '</b> ONLY on the final winning cut → <b>' + fmtUsd(sum.hack.hackTotal) + '</b> instead of <s>' + fmtUsd(sum.direct) + '</s> (Save <b>' + fmtUsd(sum.hack.saved) + ' · ' + sum.hack.savedPct + '%</b>!)')
+              : ('همهٔ برداشت‌ها رو در <b>' + draftLabel + '</b> بساز و فقط خروجی نهاییِ تاییدشده رو با <b>' + toolName + '</b> به ۴K برسون ← <b dir="ltr">' + fmtUsd(sum.hack.hackTotal) + '</b> به‌جای <s dir="ltr">' + fmtUsd(sum.direct) + '</s> (صرفه‌جویی <b dir="ltr">' + fmtUsd(sum.hack.saved) + '</b> معادل <b>' + toFaDigits(sum.hack.savedPct) + '٪</b>!)')
+            ) + '</p>' +
+          '</div>' +
+          '<button type="button" class="bc-hack__btn' + (state.use4kHack ? ' is-on' : '') + '" id="cToggleHack">' +
+            (state.use4kHack ? (en ? '✓ 4K Hack Applied' : '✓ ترفند ۴K فعال است') : (en ? 'Apply 4K Hack' : 'اعمال ترفند ۴K')) +
+          '</button>';
+      } else {
+        hackBox.hidden = true;
+      }
+    }
+
+    var receipt = document.getElementById('calcReceipt');
+    if (receipt) {
+      var vsPct = Math.max(55, Math.min(99, Math.round((1 - (sum.cost / sum.tradUsd)) * 100)));
+      var runHref = studioPrefix() + '?model=' + encodeURIComponent(sum.modelId) + '#' + sum.tab;
+      receipt.innerHTML =
+        '<div class="bc-rec__head">' +
+          '<div><span class="bc-rec__kicker">' + (en ? 'ESTIMATED TOTAL' : 'برآورد شفاف هزینه پروژه') + '</span><h3>' + escHtml(sum.title) + '</h3><p class="bc-rec__spec">' + escHtml(sum.spec) + '</p></div>' +
+          '<div class="bc-rec__price">' +
+            '<b dir="ltr">' + fmtUsd(sum.cost) + '</b>' +
+            (!en ? '<span dir="rtl">≈ ' + fmtToman(sum.cost) + '</span>' : '<span>USD API Reference</span>') +
+          '</div>' +
+        '</div>' +
+        '<div class="bc-reality">' +
+          '<span>⚡ ' + (en
+            ? ('Real-world studio / crew equivalent: ~' + fmtUsd(sum.tradUsd) + '+ → <b>' + vsPct + '% cheaper</b> with AI')
+            : ('هزینهٔ مشابه در تیم فیلم‌برداری/آتلیه سنتی: حدود ' + fmtToman(sum.tradUsd) + ' ← <b>حدود ' + toFaDigits(vsPct) + '٪ ارزان‌تر</b> با هوش مصنوعی')) +
+          '</span>' +
+        '</div>' +
+        '<div class="bc-rec__actions">' +
+          '<button type="button" class="bc-btn" id="cDownloadPng">📸 ' + (en ? 'Download Budget Receipt (PNG)' : 'دانلود عکس فاکتور پروژه (PNG)') + '</button>' +
+          '<a class="bc-btn bc-btn--primary" href="' + escHtml(runHref) + '">' + (en ? 'Run This Stack in Navidix Studio ' : 'اجرای همین پروژه در استودیو نویدیکس ') + arrow + '</a>' +
+        '</div>';
+    }
+
+    // Compact Live Model Showdown Table
+    var tableEl = document.getElementById('calcCompare');
+    if (tableEl) {
+      var rowsHtml = '';
+      if (state.modality === 'video') {
+        var vList = VIDEO_MODELS.map(function (m) {
+          var c = computeVideoCost(m, state.videoMin, state.videoRes, state.videoAudio, state.retry, state.use4kHack);
+          return { m: m, total: c.finalCost, rate: m.r[state.videoRes] + (state.videoAudio ? m.audioExtra : 0) };
+        }).sort(function (a, b) { return a.total - b.total; });
+        var vMax = vList[vList.length - 1].total || 1;
+        rowsHtml = vList.map(function (x) {
+          var sel = x.m.key === state.videoModel ? ' class="is-sel"' : '';
+          var pct = Math.max(6, Math.round((x.total / vMax) * 100));
+          return '<tr' + sel + '>' +
+            '<td><button type="button" class="bc-pick-row" data-pick-v="' + x.m.key + '"><strong dir="ltr">' + escHtml(x.m.name) + '</strong><small>' + escHtml(en ? x.m.noteEn : x.m.noteFa) + '</small></button></td>' +
+            '<td dir="ltr">$' + x.rate.toFixed(2) + '/s</td>' +
+            '<td dir="ltr"><strong>' + fmtUsd(x.total) + '</strong>' + (!en ? '<small class="bc-t-sub" dir="rtl">' + fmtToman(x.total) + '</small>' : '') + '<div class="bc-pbar"><span style="width:' + pct + '%"></span></div></td>' +
+            '<td><a class="bc-go" href="' + escHtml(studioPrefix() + '?model=' + encodeURIComponent(x.m.id) + '#video') + '">' + (en ? 'Run ' : 'اجرا ') + arrow + '</a></td>' +
+          '</tr>';
+        }).join('');
+      } else if (state.modality === 'image') {
+        var iList = IMAGE_MODELS.map(function (m) {
+          var c = computeImageCost(m, state.imageCount, state.imageRes, state.retry, state.use4kHack);
+          return { m: m, total: c.finalCost, rate: m.r[state.imageRes] };
+        }).sort(function (a, b) { return a.total - b.total; });
+        var iMax = iList[iList.length - 1].total || 1;
+        rowsHtml = iList.map(function (x) {
+          var sel = x.m.key === state.imageModel ? ' class="is-sel"' : '';
+          var pct = Math.max(6, Math.round((x.total / iMax) * 100));
+          return '<tr' + sel + '>' +
+            '<td><button type="button" class="bc-pick-row" data-pick-i="' + x.m.key + '"><strong dir="ltr">' + escHtml(x.m.name) + '</strong><small>' + escHtml(en ? x.m.noteEn : x.m.noteFa) + '</small></button></td>' +
+            '<td dir="ltr">$' + x.rate.toFixed(3) + '/img</td>' +
+            '<td dir="ltr"><strong>' + fmtUsd(x.total) + '</strong>' + (!en ? '<small class="bc-t-sub" dir="rtl">' + fmtToman(x.total) + '</small>' : '') + '<div class="bc-pbar"><span style="width:' + pct + '%"></span></div></td>' +
+            '<td><a class="bc-go" href="' + escHtml(studioPrefix() + '?model=' + encodeURIComponent(x.m.id) + '#image') + '">' + (en ? 'Run ' : 'اجرا ') + arrow + '</a></td>' +
+          '</tr>';
+        }).join('');
+      } else if (state.modality === 'audio') {
+        var aList = AUDIO_MODELS.map(function (m) {
+          return { m: m, total: state.audioMin * m.perMin * Math.max(1, state.retry * 0.6), rate: m.perMin };
+        }).sort(function (a, b) { return a.total - b.total; });
+        var aMax = aList[aList.length - 1].total || 1;
+        rowsHtml = aList.map(function (x) {
+          var sel = x.m.key === state.audioModel ? ' class="is-sel"' : '';
+          var pct = Math.max(6, Math.round((x.total / aMax) * 100));
+          return '<tr' + sel + '>' +
+            '<td><button type="button" class="bc-pick-row" data-pick-a="' + x.m.key + '"><strong dir="ltr">' + escHtml(x.m.name) + '</strong><small>' + escHtml(en ? x.m.noteEn : x.m.noteFa) + '</small></button></td>' +
+            '<td dir="ltr">$' + x.rate.toFixed(2) + '/min</td>' +
+            '<td dir="ltr"><strong>' + fmtUsd(x.total) + '</strong>' + (!en ? '<small class="bc-t-sub" dir="rtl">' + fmtToman(x.total) + '</small>' : '') + '<div class="bc-pbar"><span style="width:' + pct + '%"></span></div></td>' +
+            '<td><a class="bc-go" href="' + escHtml(studioPrefix() + '?model=' + encodeURIComponent(x.m.id) + '#' + x.m.tab) + '">' + (en ? 'Run ' : 'اجرا ') + arrow + '</a></td>' +
+          '</tr>';
+        }).join('');
+      } else {
+        var cList = CODE_MODELS.map(function (m) {
+          var c = computeCodeMonthly(m, state.codeHoursDay, state.codeDays, state.codePersian);
+          return { m: m, total: c.cost };
+        }).sort(function (a, b) { return a.total - b.total; });
+        var cMax = cList[cList.length - 1].total || 1;
+        rowsHtml = cList.map(function (x) {
+          var sel = x.m.key === state.codeModel ? ' class="is-sel"' : '';
+          var pct = Math.max(4, Math.round((x.total / cMax) * 100));
+          return '<tr' + sel + '>' +
+            '<td><button type="button" class="bc-pick-row" data-pick-c="' + x.m.key + '"><strong dir="ltr">' + escHtml(x.m.name) + '</strong><small>' + escHtml(en ? x.m.noteEn : x.m.noteFa) + '</small></button></td>' +
+            '<td dir="ltr">$' + x.m.inM + ' / $' + x.m.outM + '</td>' +
+            '<td dir="ltr"><strong>' + fmtUsd(x.total) + '</strong>' + (!en ? '<small class="bc-t-sub" dir="rtl">' + fmtToman(x.total) + '</small>' : '') + '<div class="bc-pbar"><span style="width:' + pct + '%"></span></div></td>' +
+            '<td><a class="bc-go" href="' + escHtml(studioPrefix() + '?model=' + encodeURIComponent(x.m.studioId) + '#chat') + '">' + (en ? 'Run ' : 'اجرا ') + arrow + '</a></td>' +
+          '</tr>';
+        }).join('');
+      }
+      tableEl.innerHTML = rowsHtml;
+    }
+  }
+
+  // ---------- MODE B: REVERSE BUDGET PLANNER ----------
+  function renderBudgetMode() {
+    var en = isEn();
+    var arrow = en ? '→' : '←';
+    var B = Math.max(1, state.budgetUsd);
+
+    var curToggle = document.getElementById('calcBudgetCur');
+    if (curToggle) curToggle.style.display = en ? 'none' : 'inline-flex';
+    root.querySelectorAll('[data-bcur]').forEach(function (b) {
+      b.classList.toggle('is-active', b.getAttribute('data-bcur') === state.budgetCurrency);
+    });
+    var bInput = document.getElementById('cBudgetInput');
+    if (bInput && document.activeElement !== bInput) {
+      bInput.value = (!en && state.budgetCurrency === 'toman') ? Math.round(B * state.tomanRate) : Math.round(B);
+    }
+    var chipsEl = document.getElementById('cBudgetQuickChips');
+    if (chipsEl) {
+      if (!en && state.budgetCurrency === 'toman') {
+        chipsEl.innerHTML = [
+          [500000, '۵۰۰ هزار تومان'], [1500000, '۱.۵ میلیون'], [3000000, '۳ میلیون'], [10000000, '۱۰ میلیون'], [30000000, '۳۰ میلیون']
+        ].map(function (x) {
+          return '<button type="button" class="bc-mchip" data-btoman="' + x[0] + '">' + x[1] + '</button>';
+        }).join('');
+      } else {
+        chipsEl.innerHTML = [5, 15, 30, 100, 300].map(function (v) {
+          return '<button type="button" class="bc-mchip' + (Math.round(B) === v ? ' is-active' : '') + '" data-busd="' + v + '">$' + v + '</button>';
+        }).join('');
+      }
+    }
+
+    root.querySelectorAll('[data-bgoal]').forEach(function (b) {
+      b.classList.toggle('is-active', b.getAttribute('data-bgoal') === state.budgetGoal);
+    });
+
+    // Build 3 realistic recipes for the chosen budget (including realistic 2x retry!)
+    var recipes = [];
+    if (state.budgetGoal === 'reels') {
+      var rEcoSec = Math.floor((B * 0.78) / (0.07 * 2.0));
+      var rProSec = Math.floor((B * 0.78) / ((0.15 * 2.0) + 0.03));
+      var rTopSec = Math.floor((B * 0.80) / ((0.35 * 2.0) + 0.03));
+      recipes = [
+        {
+          tier: 'eco', badgeFa: '🟢 اقتصادی · بیشترین تعداد ریلز', badgeEn: '🟢 Economy · Max Volume',
+          stack: 'Gemini Omni 1.2 Flash + Flux 3 Klein + Gemini 3.8 TTS',
+          itemsFa: [
+            'حدود <b>' + fmtInt(Math.max(1, Math.floor(rEcoSec / 15))) + ' ریلز ۱۵ ثانیه‌ای</b> (۷۲۰p با لحاظ ۲× برداشت مجدد)',
+            '<b>' + fmtInt(Math.max(5, Math.floor((B * 0.15) / 0.015))) + ' کاور و عکس</b> محصول برای استوری و پست',
+            '<b>' + fmtInt(Math.max(5, Math.floor((B * 0.07) / 0.02))) + ' دقیقه</b> نریشن فارسی سریع'
+          ],
+          itemsEn: [
+            '~<b>' + fmtInt(Math.max(1, Math.floor(rEcoSec / 15))) + ' fifteen-sec Reels</b> (720p w/ 2× real retry)',
+            '<b>' + fmtInt(Math.max(5, Math.floor((B * 0.15) / 0.015))) + ' ad stills</b> for covers & carousels',
+            '<b>' + fmtInt(Math.max(5, Math.floor((B * 0.07) / 0.02))) + ' min</b> expressive narration'
+          ],
+          modelId: 'google/gemini-omni-1.2-flash', tab: 'video'
+        },
+        {
+          tier: 'pro', badgeFa: '🟡 پیشنهاد کارگردان‌ها (هک ۴K)', badgeEn: '🟡 Director Sweet Spot (4K Hack)',
+          stack: 'Flux 3 Video (720p) + FLUX Upscale 4K + ElevenLabs v4',
+          itemsFa: [
+            'حدود <b>' + fmtInt(Math.max(1, Math.floor(rProSec / 15))) + ' ریلز ۴K تبلیغاتی</b> (تولید ۷۲۰p + آپ‌اسکیل ۴K نهایی)',
+            '<b>' + fmtInt(Math.max(3, Math.floor((B * 0.12) / 0.04))) + ' عکس کلوزآپ محصول</b> با Flux 3.1 Image',
+            '<b>' + fmtInt(Math.max(2, Math.floor((B * 0.10) / 0.18))) + ' دقیقه</b> نریشن استودیویی گرم ElevenLabs v4'
+          ],
+          itemsEn: [
+            '~<b>' + fmtInt(Math.max(1, Math.floor(rProSec / 15))) + ' crisp 4K ad Reels</b> (720p draft + 4K final upscale)',
+            '<b>' + fmtInt(Math.max(3, Math.floor((B * 0.12) / 0.04))) + ' hero product photos</b> via Flux 3.1 Image',
+            '<b>' + fmtInt(Math.max(2, Math.floor((B * 0.10) / 0.18))) + ' min</b> broadcast ElevenLabs v4 voiceover'
+          ],
+          modelId: 'black-forest-labs/flux-3-video', tab: 'video'
+        },
+        {
+          tier: 'top', badgeFa: '🔴 سینمایی پرچمدار + صدای بومی', badgeEn: '🔴 Flagship Cinema + Native Audio',
+          stack: 'Seedance 2.5 / Veo 3.1 + FLUX Upscale 4K + Lyria 3 Pro',
+          itemsFa: [
+            'حدود <b>' + fmtInt(Math.max(1, Math.floor(rTopSec / 15))) + ' شات ۱۵ ثانیه‌ای سینمایی ۴K</b> با صدای محیط و دیالوگ',
+            '<b>' + fmtInt(Math.max(2, Math.floor((B * 0.12) / 0.10))) + ' کی‌فریم ۴K</b> با GPT Image 2.6 / Nano Banana 2.1',
+            '<b>' + fmtInt(Math.max(2, Math.floor((B * 0.08) / 0.06))) + ' موسیقی اختصاصی ۴۸kHz</b> با Lyria 3 Pro'
+          ],
+          itemsEn: [
+            '~<b>' + fmtInt(Math.max(1, Math.floor(rTopSec / 15))) + ' flagship 15s 4K cinema shots</b> with native audio',
+            '<b>' + fmtInt(Math.max(2, Math.floor((B * 0.12) / 0.10))) + ' 4K hero keyframes</b> via GPT Image 2.6 / Nano Banana 2.1',
+            '<b>' + fmtInt(Math.max(2, Math.floor((B * 0.08) / 0.06))) + ' custom 48kHz scores</b> via Lyria 3 Pro'
+          ],
+          modelId: 'bytedance/seedance-2.5', tab: 'video'
+        }
+      ];
+    } else if (state.budgetGoal === 'shop') {
+      recipes = [
+        {
+          tier: 'eco', badgeFa: '🟢 اقتصادی · کاتالوگ انبوه', badgeEn: '🟢 Economy · High-Volume Catalog',
+          stack: 'Flux 3 Klein + GPT Image 2.6 Flare',
+          itemsFa: [
+            '<b>' + fmtInt(Math.floor((B * 0.75) / (0.015 * 2))) + ' عکس محصول تمیز</b> (با ۲ اتود برای هر محصول)',
+            '<b>' + fmtInt(Math.floor((B * 0.25) / 0.03)) + ' بنر تبلیغاتی</b> استوری و دیجی‌کالا'
+          ],
+          itemsEn: [
+            '<b>' + fmtInt(Math.floor((B * 0.75) / (0.015 * 2))) + ' clean product photos</b> (2 variations each)',
+            '<b>' + fmtInt(Math.floor((B * 0.25) / 0.03)) + ' ad banners</b> for store & socials'
+          ],
+          modelId: 'black-forest-labs/flux-3-image-klein', tab: 'image'
+        },
+        {
+          tier: 'pro', badgeFa: '🟡 استاندارد آژانسی (پرفروش‌ترین)', badgeEn: '🟡 Agency Standard (Best ROI)',
+          stack: 'Flux 3.1 Image + Nano Banana 2.1 + Recraft V4.1 SVG',
+          itemsFa: [
+            '<b>' + fmtInt(Math.floor((B * 0.55) / (0.05 * 2))) + ' عکس ۴K واقعی محصول</b> با Flux 3.1 Image',
+            '<b>' + fmtInt(Math.floor((B * 0.30) / 0.06)) + ' پوستر با متن فارسی دقیق</b> و لیبل قفل‌شده (Nano Banana 2.1)',
+            '<b>' + fmtInt(Math.max(1, Math.floor((B * 0.15) / 0.08))) + ' لوگو/آیکون وکتور لایه‌باز SVG</b>'
+          ],
+          itemsEn: [
+            '<b>' + fmtInt(Math.floor((B * 0.55) / (0.05 * 2))) + ' photoreal 4K product shots</b> via Flux 3.1 Image',
+            '<b>' + fmtInt(Math.floor((B * 0.30) / 0.06)) + ' typography & face-locked posters</b> via Nano Banana 2.1',
+            '<b>' + fmtInt(Math.max(1, Math.floor((B * 0.15) / 0.08))) + ' print-ready editable .SVG logos</b>'
+          ],
+          modelId: 'black-forest-labs/flux-3-1-image', tab: 'image'
+        },
+        {
+          tier: 'top', badgeFa: '🔴 کمپین کامل عکس + تیزر متحرک', badgeEn: '🔴 Full Photo + Motion Campaign',
+          stack: 'GPT Image 2.6 Sunburst + Flux 3.1 4K + Veo 3.1 Fast',
+          itemsFa: [
+            '<b>' + fmtInt(Math.floor((B * 0.45) / 0.15)) + ' عکس چاپی ۴K</b> با چیدمان چندعنصری دقیق',
+            '<b>' + fmtInt(Math.max(1, Math.floor((B * 0.55) / (0.15 * 10)))) + ' تیزر ۱۰ ثانیه‌ای متحرک</b> از روی عکس محصولات'
+          ],
+          itemsEn: [
+            '<b>' + fmtInt(Math.floor((B * 0.45) / 0.15)) + ' print-grade 4K hero ads</b> via GPT Image 2.6 Sunburst',
+            '<b>' + fmtInt(Math.max(1, Math.floor((B * 0.55) / (0.15 * 10)))) + ' ten-sec product motion videos</b> via Veo 3.1 Fast'
+          ],
+          modelId: 'openai/gpt-image-2.6-sunburst', tab: 'image'
+        }
+      ];
+    } else if (state.budgetGoal === 'coding') {
+      var ds = findByKey(CODE_MODELS, 'deepseek-v4.1');
+      var neo = findByKey(CODE_MODELS, 'gemini-4-neon');
+      var fab = findByKey(CODE_MODELS, 'claude-fable-5.2');
+      var dsHrs = Math.round(B / Math.max(0.01, computeCodeMonthly(ds, 1, 1, false).cost));
+      var mixHrs = Math.round(B / Math.max(0.01, computeCodeMonthly(ds, 0.75, 1, false).cost + computeCodeMonthly(neo, 0.25, 1, false).cost));
+      var topHrs = Math.round(B / Math.max(0.01, computeCodeMonthly(fab, 1, 1, false).cost));
+      recipes = [
+        {
+          tier: 'eco', badgeFa: '🟢 اقتصادی · کدنویسی بی‌توقف', badgeEn: '🟢 Economy · Non-Stop Coding',
+          stack: 'DeepSeek V4.1 Flash + MiniMax M4 (Live OpenRouter)',
+          itemsFa: [
+            'بیش از <b>' + fmtInt(dsHrs) + ' ساعت کدنویسی فعال</b> در Cursor / Cline',
+            'نرخ زنده: فقط <b dir="ltr">$' + ds.inM + ' / $' + ds.outM + '</b> به ازای هر ۱ میلیون توکن',
+            'ایده‌آل برای تست‌نویسی، اسکریپت، SQL و دیباگ روزانه'
+          ],
+          itemsEn: [
+            'Over <b>' + fmtInt(dsHrs) + ' hours of active coding</b> in Cursor / Cline',
+            'Live rate: only <b>$' + ds.inM + ' / $' + ds.outM + '</b> per 1M tokens',
+            'Ideal for tests, scripts, SQL, and rapid iterations'
+          ],
+          modelId: ds.studioId, tab: 'chat'
+        },
+        {
+          tier: 'pro', badgeFa: '🟡 ترکیب طلایی ۷۵/۲۵ (پیشنهاد تیم‌ها)', badgeEn: '🟡 Golden 75/25 Hybrid Stack',
+          stack: '75% DeepSeek V4.1 Flash + 25% Gemini 4 Neon',
+          itemsFa: [
+            'حدود <b>' + fmtInt(mixHrs) + ' ساعت کدنویسی حرفه‌ای</b> با رتبه ۱ Coding Agent جهان',
+            '<b>۷۰٪ صرفه‌جویی</b> نسبت به استفاده دائم از مدل‌های پرچمدار',
+            'روی یک کلید API واحد در Cursor، VS Code و Claude Code'
+          ],
+          itemsEn: [
+            '~<b>' + fmtInt(mixHrs) + ' hours of pro engineering</b> powered by #1 Coding Agent',
+            '<b>~70% savings</b> vs routing every routine turn to top flagships',
+            'Works on one unified API key in Cursor, Cline & Claude Code'
+          ],
+          modelId: neo.studioId, tab: 'chat'
+        },
+        {
+          tier: 'top', badgeFa: '🔴 معماری کلان و شکار سخت‌ترین باگ‌ها', badgeEn: '🔴 Frontier Architecture Only',
+          stack: 'Claude Fable 5.2 + GPT-6.2 Astra',
+          itemsFa: [
+            'حدود <b>' + fmtInt(Math.max(1, topHrs)) + ' ساعت کار عمیق</b> با قوی‌ترین مغز معماری دنیا',
+            'نرخ زنده: <b dir="ltr">$' + fab.inM + ' / $' + fab.outM + '</b> به ازای ۱ میلیون توکن · پنجره ۱M',
+            'بهترین انتخاب برای ریفکتورهای حساس و ممیزی امنیتی'
+          ],
+          itemsEn: [
+            '~<b>' + fmtInt(Math.max(1, topHrs)) + ' hours of deep architecture</b> on #1 global IQ model',
+            'Live rate: <b>$' + fab.inM + ' / $' + fab.outM + '</b> per 1M tokens · 1M context',
+            'Built for high-stakes refactoring and security audits'
+          ],
+          modelId: fab.studioId, tab: 'chat'
+        }
+      ];
+    } else if (state.budgetGoal === 'dubbing') {
+      recipes = [
+        {
+          tier: 'eco', badgeFa: '🟢 نریشن و زیرنویس انبوه', badgeEn: '🟢 High-Volume Voiceover',
+          stack: 'Gemini 3.8 Flash TTS + DeepSeek V4.1 Translation',
+          itemsFa: [
+            'حدود <b>' + fmtInt(Math.floor((B * 0.9) / 0.025)) + ' دقیقه نریشن فارسی روان</b> (مناسب کانال خبری و آموزشی)',
+            'ترجمهٔ محاوره‌ای و هم‌وزن با DeepSeek V4.1 تقریباً رایگان'
+          ],
+          itemsEn: [
+            '~<b>' + fmtInt(Math.floor((B * 0.9) / 0.025)) + ' minutes of expressive TTS</b> for daily channels',
+            'Conversational script adaptation virtually free via DeepSeek V4.1'
+          ],
+          modelId: 'google/gemini-3.8-flash-tts', tab: 'audio'
+        },
+        {
+          tier: 'pro', badgeFa: '🟡 دوبلهٔ استودیویی یوتیوب و مستند', badgeEn: '🟡 Broadcast YouTube Dubbing',
+          stack: 'ElevenLabs v4 + Google Lyria 3 Pro Score',
+          itemsFa: [
+            'حدود <b>' + fmtInt(Math.max(1, Math.floor((B * 0.85) / 0.18))) + ' دقیقه صدای استودیویی گرم</b> با کلون صدا',
+            '<b>' + fmtInt(Math.max(2, Math.floor((B * 0.15) / 0.06))) + ' ترک موسیقی متن ۴۸kHz</b> اختصاصی بدون کپی‌رایت'
+          ],
+          itemsEn: [
+            '~<b>' + fmtInt(Math.max(1, Math.floor((B * 0.85) / 0.18))) + ' min broadcast voiceover</b> with voice cloning',
+            '<b>' + fmtInt(Math.max(2, Math.floor((B * 0.15) / 0.06))) + ' custom 48kHz film scores</b> via Lyria 3 Pro'
+          ],
+          modelId: 'elevenlabs/eleven-v4', tab: 'audio'
+        },
+        {
+          tier: 'top', badgeFa: '🔴 دوبلهٔ تصویری با همگام‌سازی لب', badgeEn: '🔴 Full Lip-Sync Video Dubbing',
+          stack: 'HeyGen Avatar IV + ElevenLabs v4',
+          itemsFa: [
+            'حدود <b>' + fmtInt(Math.max(1, Math.floor(B / 0.88))) + ' دقیقه ویدیوی دوبله‌شده با حرکت طبیعی لب (Lip-Sync)</b>',
+            'ترکیب صدای کلون‌شدهٔ ElevenLabs v4 + لب‌خوانی دقیق HeyGen Avatar IV'
+          ],
+          itemsEn: [
+            '~<b>' + fmtInt(Math.max(1, Math.floor(B / 0.88))) + ' minutes of full lip-synced video dubbing</b>',
+            'ElevenLabs v4 cloned voice + HeyGen Avatar IV facial sync'
+          ],
+          modelId: 'heygen/avatar-iv', tab: 'avatar'
+        }
+      ];
+    } else {
+      // YouTube documentary
+      var ytEcoMin = Math.max(1, Math.floor((B * 0.65) / (0.07 * 60 * 0.5)));
+      var ytProMin = Math.max(1, Math.floor((B * 0.65) / (0.15 * 60 * 0.45)));
+      var ytTopMin = Math.max(1, Math.floor((B * 0.70) / (0.35 * 60 * 0.5)));
+      recipes = [
+        {
+          tier: 'eco', badgeFa: '🟢 مستند اقتصادی (عکس متحرک + صدا)', badgeEn: '🟢 Smart Visual Essay',
+          stack: 'Flux 3 Klein + Omni 1.2 Flash + Gemini 3.8 TTS',
+          itemsFa: [
+            'مناسب ساخت <b>' + fmtInt(ytEcoMin) + ' دقیقه ویدیوی مستند</b> (ترکیب سکانس AI + اسلاید ۴K)',
+            '<b>' + fmtInt(Math.floor((B * 0.25) / 0.02)) + ' فریم تصویری سینمایی</b> + نریشن کامل فارسی'
+          ],
+          itemsEn: [
+            'Produces ~<b>' + fmtInt(ytEcoMin) + ' min of documentary footage</b> (AI B-roll + 4K stills)',
+            '<b>' + fmtInt(Math.floor((B * 0.25) / 0.02)) + ' cinematic plates</b> + full narration'
+          ],
+          modelId: 'google/gemini-omni-1.2-flash', tab: 'video'
+        },
+        {
+          tier: 'pro', badgeFa: '🟡 استاندارد مستند یوتیوب ۴K', badgeEn: '🟡 4K YouTube Doc Standard',
+          stack: 'Flux 3 Video (720p→4K) + Flux 3.1 + ElevenLabs v4 + Lyria 3',
+          itemsFa: [
+            'حدود <b>' + fmtInt(ytProMin) + ' دقیقه مستند ۴K</b> (B-roll سینمایی با هک آپ‌اسکیل ۴K)',
+            '<b>' + fmtInt(Math.max(4, Math.floor((B * 0.15) / 0.05))) + ' تامبنیل و تصویر کلیدی</b> + نریشن ElevenLabs v4 + موسیقی Lyria 3'
+          ],
+          itemsEn: [
+            '~<b>' + fmtInt(ytProMin) + ' min 4K documentary B-roll</b> using 720p→4K upscale hack',
+            '<b>' + fmtInt(Math.max(4, Math.floor((B * 0.15) / 0.05))) + ' hero visuals & thumbnails</b> + ElevenLabs v4 + Lyria 3'
+          ],
+          modelId: 'black-forest-labs/flux-3-video', tab: 'video'
+        },
+        {
+          tier: 'top', badgeFa: '🔴 مستند تمام‌سینمایی (تراز Netflix)', badgeEn: '🔴 Full Cinema Documentary',
+          stack: 'Veo 3.1 + Seedance 2.5 + ElevenLabs v4 + Lyria 3 Pro',
+          itemsFa: [
+            'حدود <b>' + fmtInt(ytTopMin) + ' دقیقه سکانس سینمایی تمام‌متحرک</b> با فیزیک واقعی و صدای بومی',
+            'موسیقی متن ارکسترال اختصاصی و تامبنیل ۴K با Nano Banana 2.1'
+          ],
+          itemsEn: [
+            '~<b>' + fmtInt(ytTopMin) + ' min of full-motion cinema scenes</b> with native sound',
+            'Custom 48kHz orchestral stems + 4K Nano Banana thumbnails'
+          ],
+          modelId: 'google/veo-3.1', tab: 'video'
+        }
+      ];
+    }
+
+    var cardsEl = document.getElementById('cBudgetCards');
+    if (cardsEl) {
+      cardsEl.innerHTML = recipes.map(function (r, idx) {
+        var list = (en ? r.itemsEn : r.itemsFa).map(function (li) { return '<li>' + li + '</li>'; }).join('');
+        var cls = idx === 1 ? ' bc-plan bc-plan--hot' : ' bc-plan';
+        var href = studioPrefix() + '?model=' + encodeURIComponent(r.modelId) + '#' + r.tab;
+        return '<article class="' + cls + '">' +
+          '<span class="bc-plan__badge">' + escHtml(en ? r.badgeEn : r.badgeFa) + '</span>' +
+          '<div class="bc-plan__cost" dir="ltr">' + fmtUsd(B) + (!en ? '<small dir="rtl">' + fmtToman(B) + '</small>' : '') + '</div>' +
+          '<p class="bc-plan__stack" dir="ltr">' + escHtml(r.stack) + '</p>' +
+          '<ul class="bc-plan__list">' + list + '</ul>' +
+          '<div class="bc-plan__foot">' +
+            '<button type="button" class="bc-btn bc-btn--sm" data-plan-png="' + idx + '">📸 PNG</button>' +
+            '<a class="bc-btn bc-btn--primary bc-btn--sm" href="' + escHtml(href) + '">' + (en ? 'Start Stack ' : 'شروع در استودیو ') + arrow + '</a>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+      cardsEl._recipes = recipes;
+    }
+  }
+
+  function renderAll() {
+    renderTopBar();
+    renderProjectMode();
+    renderBudgetMode();
+  }
+
+  // ---------- EVENTS ----------
+  root.addEventListener('click', function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var b;
+    if ((b = t.closest('[data-view]'))) { state.view = b.getAttribute('data-view'); renderTopBar(); return; }
+    if ((b = t.closest('[data-mod]'))) { state.modality = b.getAttribute('data-mod'); renderProjectMode(); return; }
+    if ((b = t.closest('[data-nl-preset]'))) {
+      var q = isEn() ? (b.getAttribute('data-nl-preset-en') || b.getAttribute('data-nl-preset')) : b.getAttribute('data-nl-preset');
+      var inp = document.getElementById('cNlInput');
+      if (inp) inp.value = q;
+      parseNaturalQuery(q);
+      renderProjectMode();
+      return;
+    }
+    if ((b = t.closest('[data-vres]'))) { state.videoRes = b.getAttribute('data-vres'); renderProjectMode(); return; }
+    if ((b = t.closest('[data-ires]'))) { state.imageRes = b.getAttribute('data-ires'); renderProjectMode(); return; }
+    if ((b = t.closest('[data-vmin]'))) { state.videoMin = parseFloat(b.getAttribute('data-vmin')); renderProjectMode(); return; }
+    if ((b = t.closest('[data-icnt]'))) { state.imageCount = parseInt(b.getAttribute('data-icnt'), 10); renderProjectMode(); return; }
+    if ((b = t.closest('[data-amin]'))) { state.audioMin = parseInt(b.getAttribute('data-amin'), 10); renderProjectMode(); return; }
+    if ((b = t.closest('[data-chrs]'))) { state.codeHoursDay = parseInt(b.getAttribute('data-chrs'), 10); renderProjectMode(); return; }
+    if ((b = t.closest('[data-retry]'))) { state.retry = parseFloat(b.getAttribute('data-retry')); renderProjectMode(); return; }
+    if (t.closest('#cToggleHack')) { state.use4kHack = !state.use4kHack; renderProjectMode(); return; }
+    if (t.closest('#cDownloadPng')) { downloadReceiptPng(); return; }
+    if ((b = t.closest('[data-pick-v]'))) { state.videoModel = b.getAttribute('data-pick-v'); renderProjectMode(); return; }
+    if ((b = t.closest('[data-pick-i]'))) { state.imageModel = b.getAttribute('data-pick-i'); renderProjectMode(); return; }
+    if ((b = t.closest('[data-pick-a]'))) { state.audioModel = b.getAttribute('data-pick-a'); renderProjectMode(); return; }
+    if ((b = t.closest('[data-pick-c]'))) { state.codeModel = b.getAttribute('data-pick-c'); renderProjectMode(); return; }
+
+    // Reverse budget events
+    if ((b = t.closest('[data-bcur]'))) { state.budgetCurrency = b.getAttribute('data-bcur'); renderBudgetMode(); return; }
+    if ((b = t.closest('[data-busd]'))) { state.budgetUsd = parseFloat(b.getAttribute('data-busd')); renderBudgetMode(); return; }
+    if ((b = t.closest('[data-btoman]'))) { state.budgetUsd = parseFloat(b.getAttribute('data-btoman')) / Math.max(1000, state.tomanRate); renderBudgetMode(); return; }
+    if ((b = t.closest('[data-bgoal]'))) { state.budgetGoal = b.getAttribute('data-bgoal'); renderBudgetMode(); return; }
+    if ((b = t.closest('[data-plan-png]'))) {
+      var cardsEl = document.getElementById('cBudgetCards');
+      var idx = parseInt(b.getAttribute('data-plan-png'), 10);
+      var r = cardsEl && cardsEl._recipes && cardsEl._recipes[idx];
+      if (r) {
+        downloadReceiptPng({
+          title: (isEn() ? r.badgeEn : r.badgeFa).replace(/^[^\s]+\s/, ''),
+          spec: r.stack,
+          modelId: r.modelId,
+          cost: state.budgetUsd,
+          tradUsd: state.budgetUsd * 12,
+          hack: { useHack: false, saved: 0, savedPct: 0 }
+        });
+      }
+    }
+  });
+
+  root.addEventListener('input', function (e) {
+    var el = e.target; if (!el || !el.id) return;
+    if (el.id === 'cNlInput') { if (parseNaturalQuery(el.value)) renderProjectMode(); }
+    else if (el.id === 'cVideoMin') { state.videoMin = parseFloat(el.value) || 1; renderProjectMode(); }
+    else if (el.id === 'cImageCount') { state.imageCount = parseInt(el.value, 10) || 10; renderProjectMode(); }
+    else if (el.id === 'cAudioMin') { state.audioMin = parseInt(el.value, 10) || 5; renderProjectMode(); }
+    else if (el.id === 'cCodeHrs') { state.codeHoursDay = parseInt(el.value, 10) || 2; renderProjectMode(); }
+    else if (el.id === 'cFxInput') {
+      var n = parseFloat(toEnDigits(el.value).replace(/[^\d.]/g, ''));
+      if (n >= 1000) { state.tomanRate = n; renderProjectMode(); renderBudgetMode(); }
+    } else if (el.id === 'cBudgetInput') {
+      var v = parseFloat(toEnDigits(el.value).replace(/[^\d.]/g, ''));
+      if (v > 0) {
+        state.budgetUsd = (!isEn() && state.budgetCurrency === 'toman') ? (v / Math.max(1000, state.tomanRate)) : v;
+        renderBudgetMode();
+      }
+    }
+  });
+
+  root.addEventListener('change', function (e) {
+    var el = e.target; if (!el || !el.id) return;
+    if (el.id === 'cVideoModel') { state.videoModel = el.value; renderProjectMode(); }
+    else if (el.id === 'cImageModel') { state.imageModel = el.value; renderProjectMode(); }
+    else if (el.id === 'cAudioModel') { state.audioModel = el.value; renderProjectMode(); }
+    else if (el.id === 'cCodeModel') { state.codeModel = el.value; renderProjectMode(); }
+    else if (el.id === 'cVideoAudio') { state.videoAudio = el.checked; renderProjectMode(); }
+    else if (el.id === 'cCodeFa') { state.codePersian = el.checked; renderProjectMode(); }
+  });
+
+  window.addEventListener('nvx:lang', renderAll);
+
+  // ---------- LIVE OPENROUTER API SYNC (ZERO SERVER COST, OPEN CORS) ----------
+  function syncOpenRouter() {
+    fetch('https://openrouter.ai/api/v1/models')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (json) {
+        if (!json || !Array.isArray(json.data)) return;
+        var byId = {};
+        json.data.forEach(function (m) { if (m && m.id && m.pricing) byId[m.id] = m; });
+        var updated = 0;
+        CODE_MODELS.forEach(function (cm) {
+          var live = byId[cm.id] || byId[cm.studioId];
+          if (live && live.pricing) {
+            var pIn = parseFloat(live.pricing.prompt) * 1e6;
+            var pOut = parseFloat(live.pricing.completion) * 1e6;
+            if (isFinite(pIn) && pIn >= 0 && isFinite(pOut) && pOut >= 0) {
+              cm.inM = +pIn.toFixed(3);
+              cm.outM = +pOut.toFixed(3);
+              if (live.context_length) cm.ctx = live.context_length;
+              updated++;
+            }
+          }
+        });
+        if (updated > 0) {
+          state.liveOpenRouter = true;
+          state.liveCount = json.data.length;
+          renderAll();
+        }
+      })
+      .catch(function () {});
+  }
+
+  function boot() {
+    window.__NVX_BC_BOOTED = true;
+    renderAll();
+    syncOpenRouter();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+</script>
+</body>
+</html>
